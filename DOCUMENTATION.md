@@ -268,7 +268,7 @@ curl "https://firestore.googleapis.com/v1/projects/qration-b5a7a/databases/(defa
 Shows the animated logo and routes the user to the right screen.
 
 **Features:**
-- First launch (`seen_onboarding` false) → Onboarding; signed out → Welcome; restorable session → Home.
+- Restorable session → Home; otherwise first launch (`seen_onboarding` false) → Onboarding, else Welcome. The session is checked first, so a signed-in user (e.g. after an update, or with cleared local data) never sees the onboarding.
 - The 350 ms minimum delay only lets the logo animation be seen before the redirect.
 - **Session restore:** Home is opened only when `SessionStore.canRestore(uid)` is true, i.e. a Firebase user is signed in **and** the saved "Remember me" session belongs to that same UID. Firebase restores the persisted user asynchronously, so `currentUser` can still be `null` at startup: the splash waits for the first signed-in `authStateChanges()` event, with a 5 s timeout, instead of reading it synchronously. No Firestore read happens here, so a valid session also opens offline.
 - **Android Auto Backup:** Firebase Auth stores the user in `shared_prefs/com.google.firebase.auth.api.Store.<id>.xml`, encrypted with an Android Keystore key (`...api.crypto.<id>.xml`). Keystore keys are never backed up, so if Auto Backup restored those files after a reinstall Firebase could neither read nor overwrite them, and every new sign-in would live only in memory. `AndroidManifest.xml` therefore sets `android:fullBackupContent="@xml/backup_rules"` (Android 6–11) and `android:dataExtractionRules="@xml/data_extraction_rules"` (Android 12+), which exclude both files from backup and device transfer. The file names contain `base64("[DEFAULT]")+base64(mobilesdk_app_id)` and must be updated if the Firebase app in `google-services.json` changes.
@@ -295,6 +295,7 @@ Email/password and Google authentication on Firebase Auth. Logic is in `AuthCont
 - **Login (`login_screen.dart`):** email and password, "Continue with Google", "Remember me" checkbox (merged with its label for screen readers) and links to Sign up and Reset password. The "Remember me / Forgot password?" row is a `Wrap` so it does not overflow with large text.
 - **Signup (`signup_screen.dart`):** name, email, password and confirmation with form validation; creates the Firestore profile after registration. The same "Continue with Google" button as Login sits below the form, separated by `AuthDivider`.
 - **Reset password (`reset_password_screen.dart`):** sends the Firebase reset email.
+- **Privacy notice (`auth_privacy_notice.dart`):** below the Google button of Login and Signup, `auth_privacy_notice` states the minimum age (14) and that continuing means having read the policy, with a link to the Privacy Policy route. This keeps the policy readable before any data is collected (GDPR art. 13), without signing in.
 - **Errors:** shown as toasts. `email-already-in-use` → `email_already_register`, `user-not-found` → `email_not_found`; other Firebase codes (e.g. `invalid-credential`) are shown as they come. With email enumeration protection enabled on the project, an unknown email at login returns `invalid-credential` and reset password reports no error.
 - After every login, signup, reset or logout the form fields and "Remember me" are cleared (`clearForm()`), because `AuthController` is permanent and would otherwise keep typed data in memory.
 
@@ -438,7 +439,7 @@ Account details, logout and account deletion. Opened from Settings → Profile.
 - Header with avatar (photo or initial, ring in the primary color), name and email; data loaded from Firestore through `AuthController.getUserDetails()`, with `AppLoader` while loading.
 - `AccountInfoCard`: name, email and account creation date (`dd/MM/yyyy`).
 - "Log out" and "Delete account" buttons (`AppButton.outlined`, the second in the error color).
-- **Account deletion:** "Delete account" opens an `AppDeleteDialog` (title `delete_title`, message `delete_d_description`, confirm `delete_d_title`). On confirm, a full-screen overlay with `AppLoader` blocks the screen while `AuthController.deleteAccount()` runs. On success: `toast_delete_success` and `Get.offAllNamed(AppRoutes.welcome)`. On failure (e.g. Firebase `requires-recent-login`) the overlay is removed and `toast_delete_error` asks the user to sign in again and retry.
+- **Account deletion:** "Delete account" opens an `AppDeleteDialog` (title `delete_title`, message `delete_d_description`, confirm `delete_d_title`). On confirm the user re-authenticates: email accounts (`AuthController.signedInWithPassword`) type the password in `ReauthPasswordDialog` (`lib/features/user/widgets/`), Google accounts pick their account again. Cancelling either step stops without changes. Then a full-screen overlay with `AppLoader` blocks the screen while `AuthController.deleteAccount()` runs. On success: `toast_delete_success` and `Get.offAllNamed(AppRoutes.welcome)`. On failure the overlay is removed and a toast shows `delete_reauth_wrong_password` (`wrong-password` / `invalid-credential`) or `toast_delete_error`.
 
 ### 5.12 Settings
 
@@ -462,13 +463,14 @@ Global configuration in four groups. Building blocks are in `lib/features/settin
 | App | Share | Shares `AppConstants.uriGithubRepository` through the system sheet |
 
 **Info** (`info_screen.dart`):
-- Header with logo, name, tagline and a pill with `AppVersion.current`.
+- Content limited to a width of 600 and centered (tablets).
+- Header with logo, name, tagline and a pill with `AppVersion.current`. The Settings "Info" row shows the same version as subtitle.
 - "What is QRation" card with the description and the origin of the name.
 - Features grid: 2×2 cards (Scan, Create, Organize, Export), each row in `IntrinsicHeight` so both cards share the height.
-- Useful links: source code, website, contact, Privacy Policy (internal route), open source licenses (`showLicensePage` with logo and version). External links use `mgc_external_link_line` as trailing icon.
+- Useful links: source code, website, contact (`AppConstants.uriMail`, `mailto` with subject "QRation"), Privacy Policy (internal route), open source licenses (`showLicensePage` with logo and version). External links use `mgc_external_link_line` as trailing icon and open with `LaunchMode.externalApplication`; if `launchUrl` returns `false` or throws, an `info_screen_link_error` toast is shown. `AndroidManifest.xml` declares `<queries>` for `https` (`VIEW`) and `mailto` (`SENDTO`), required by `url_launcher` since Android 11.
 - Footer `info_screen_made_by` with `AppConstants.developerName`.
 
-**Privacy Policy** (`privacy_policy_screen.dart`, reached only from Info): native, localized policy. Shows the update date (`AppConstants.privacyPolicyUpdatedAt`, formatted with `DateFormat.yMMMMd` in the current language), the intro, 10 sections in `SectionCard`s (ARB keys `policy_section_*_title`/`_text`; the controller section fills `{name}`/`{email}` from `AppConstants.developerName`/`developerEmail`) and an "Online version" link to `AppConstants.uriPrivacyPolicy`. The same text is in `PRIVACY.md`: `PRIVACY.md`, the ARB keys, `privacyPolicyUpdatedAt` and the online page change together. Any new service, permission or data flow (analytics, ads, network plugins) requires a policy update before the release.
+**Privacy Policy** (`privacy_policy_screen.dart`, reached from Info and, before signing in, from the notice on Login and Signup): native, localized policy. Shows the update date (`AppConstants.privacyPolicyUpdatedAt`, formatted with `DateFormat.yMMMMd` in the current language), the intro, 10 sections in `SectionCard`s (ARB keys `policy_section_*_title`/`_text`; the controller section fills `{name}`/`{email}` from `AppConstants.developerName`/`developerEmail`) and an "Online version" link to `AppConstants.uriPrivacyPolicy`. The same text is in `PRIVACY.md`: `PRIVACY.md`, the ARB keys, `privacyPolicyUpdatedAt` and the online page change together. Any new service, permission or data flow (analytics, ads, network plugins) requires a policy update before the release.
 
 **"What's new" dialog** (`lib/core/widgets/app_changelog_dialog.dart`):
 - Entries are in `lib/core/constants/changelog.dart`: `changelogEntries`, a list of `ChangelogEntry` sorted newest first, each with `ChangelogItem`s typed by `ChangeType` (`added`, `improved`, `fixed`, `security`).
@@ -537,7 +539,7 @@ Firebase Auth and Firestore profile operations. `FirebaseAuth`, `FirebaseFiresto
 - `submitResetPassword()`: `sendPasswordResetEmail`.
 - `getUserDetails()`: reads `users/{uid}` as `UserModel`.
 - `logout()`: signs out of Firebase and Google and clears the session.
-- `deleteAccount()`: deletes every document in `users/{uid}/codes`, then `users/{uid}`, then the Firebase user, then logs out. Errors are logged and rethrown to the caller.
+- `deleteAccount({password})`: re-authenticates first (`EmailAuthProvider` credential with `password` for email accounts, `GoogleSignIn.authenticate()` for Google accounts; returns `false` if the picker is closed), then deletes every document in `users/{uid}/codes`, then `users/{uid}`, then the Firebase user, then logs out. Re-authenticating up front matters: Firebase refuses `user.delete()` without a recent sign-in, and failing after the Firestore deletes would leave an empty account behind. A failed attempt can be retried. Errors are logged and rethrown to the caller.
 - `_authErrorKey()`: maps Firebase codes to ARB keys (see [5.4](#54-authentication)).
 
 `SessionStore` saves `remember_me` and `user_id`; `canRestore(uid)` is true only when both match the given UID.
@@ -714,7 +716,7 @@ GetX named routes: names in `lib/core/routes/app_routes.dart`, `GetPage`s in `li
 ```
 Splash
   ├── (first launch) → Onboarding → Welcome
-  ├── (signed out)   → Welcome → Login / Signup → Reset password
+  ├── (signed out)   → Welcome → Login / Signup → Reset password / Privacy Policy
   └── (signed in)    → Home
                          ├── Scan → Details
                          ├── Create → Standard / Social form → Details
@@ -834,10 +836,10 @@ dev_dependencies:
 **Tests** — `flutter test` (structure mirrors `lib/`):
 - **Pure logic** (`test/core/utils`, `test/features/codes/models`, `test/core/constants`): content parsing per type, validators, ISBN formatting, code type conversion and body, social templates, QR decoration, `RescanGuard`, changelog structure, `HistoryController.filterCodes`.
 - **With mocks** (`mocktail`, `fake_cloud_firestore`, `FakeFirebaseAuth`): `AuthController`, `SessionStore`, `CodesService`, `ScannerController`, `CodeDetailsController`, `CodeCreateSocialController`, `SyncStatusMixin`, `HistoryController`, `FavoritesController`, `DatabaseController` (statistics, exports, backup history), `ThemeController`, `ScannerPreferencesController`, `ChangelogService`, `BackupHistory`, and the bindings (`test/features/bindings_test.dart`, including a missing route argument).
-- **Widget and layout:** `CodeListTile`, `AppEmptyState`, `AppLogo`, `SectionCard`, `SyncStatusBanner`, `AppChangelogDialog`, `GenerateButton`, `ExportImportSection`, loading overlays, and the History, Favorites, Settings and Privacy Policy screens (sections and date in IT/EN). `test/features/export/pdf_report_test.dart` builds the PDF layout.
+- **Widget and layout:** `CodeListTile`, `AppEmptyState`, `AppLogo`, `SectionCard`, `SyncStatusBanner`, `AppChangelogDialog`, `GenerateButton`, `ExportImportSection`, loading overlays, and the History, Favorites, Settings, Info (content, narrow layout, max width, licenses page) and Privacy Policy screens (sections and date in IT/EN). `test/features/export/pdf_report_test.dart` builds the PDF layout.
 - **Accessibility** (`test/accessibility/`): `a11y_harness.dart` registers fake dependencies and the screen list `a11yScreens`. `a11y_guidelines_test.dart` checks `androidTapTargetGuideline`, `labeledTapTargetGuideline` and `textContrastGuideline` in light and dark themes, with the test font, because the contrast check reads colors from a screenshot and a real font's anti-aliased edges underestimate contrast. `text_scale_test.dart` loads the real Montserrat and checks for overflows at 1.5 and 2.0, reporting the widget's file and line. Scanner (camera), Home and Profile (signed-in user) are excluded. Every new screen that can be built without camera or user goes into `a11yScreens`.
 - **Multi-layer** (`test/integration/`): real controller + mocked repository + real widgets. **End-to-end** (`integration_test/`): on a device or emulator, `flutter test integration_test`.
-- Shared helpers in `test/support/` (e.g. `pumpLocalizedWidget`; `FakeFirebaseAuth` and `FakeUser`, a stateful in-memory Firebase Auth covering the calls the app makes).
+- Shared helpers in `test/support/` (e.g. `pumpLocalizedWidget`; `FakeFirebaseAuth` and `FakeUser`, a stateful in-memory Firebase Auth covering the calls the app makes; `FakeUser` takes its sign-in providers and an optional re-authentication error).
 - Testable classes take their dependencies as constructor parameters: `AuthController`, `ScannerController` (`rescanGuard`, `playBeep`, `vibrate`, `saveTimeout`), `HistoryController` (`searchDebounce`), `CodesService`, `SessionStore`, `BackupHistory`.
 - Practical notes: the test font (Ahem) is wider than Montserrat, so horizontal scrolls may need `tester.ensureVisible` before a tap; controllers with timers (e.g. `SyncStatusMixin`) must be created inside `testWidgets` so `tester.pump` controls time; controllers that load `SharedPreferences` in `onInit` need `SharedPreferences.setMockInitialValues` and a `pumpEventQueue()` first.
 
