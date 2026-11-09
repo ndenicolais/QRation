@@ -280,6 +280,11 @@ class _LinksCard extends StatelessWidget {
         onTap: () => Get.toNamed(AppRoutes.privacyPolicy),
       ),
       SettingsNavTile(
+        icon: MingCuteIcons.mgc_book_6_fill,
+        title: l10n.info_screen_link_intro,
+        onTap: () => Get.toNamed(AppRoutes.onboardingReplay),
+      ),
+      SettingsNavTile(
         icon: MingCuteIcons.mgc_document_2_fill,
         title: l10n.info_screen_link_licenses,
         onTap: () => showLicensePage(

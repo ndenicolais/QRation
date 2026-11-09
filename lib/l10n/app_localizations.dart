@@ -2168,6 +2168,12 @@ abstract class AppLocalizations {
   /// **'Couldn\'t open the link'**
   String get info_screen_link_error;
 
+  /// No description provided for @info_screen_link_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'Introduction'**
+  String get info_screen_link_intro;
+
   /// No description provided for @info_screen_made_by.
   ///
   /// In en, this message translates to:
@@ -2791,6 +2797,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The app no longer sends crash reports: your data is used only to sign you in and sync your codes.'**
   String get changelog_v2_0_0_bullet_21;
+
+  /// No description provided for @changelog_v2_0_0_bullet_22.
+  ///
+  /// In en, this message translates to:
+  /// **'You can replay the introduction at any time from Info.'**
+  String get changelog_v2_0_0_bullet_22;
 }
 
 class _AppLocalizationsDelegate

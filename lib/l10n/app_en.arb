@@ -389,6 +389,7 @@
   "info_screen_link_contact": "Contact me",
   "info_screen_link_licenses": "Open source licenses",
   "info_screen_link_error": "Couldn't open the link",
+  "info_screen_link_intro": "Introduction",
   "info_screen_made_by": "Designed and developed by {name}",
   "@info_screen_made_by": {
     "placeholders": {
@@ -519,5 +520,6 @@
   "changelog_v2_0_0_bullet_18": "In the Info screen, a message tells you when a link can't be opened, and the email to the developer comes with the subject already filled in.",
   "changelog_v2_0_0_bullet_19": "Signed-in users no longer see the introduction again at startup.",
   "changelog_v2_0_0_bullet_20": "Deleting your account now asks you to confirm it's you first, so the deletion can't stop halfway and leave an empty account behind.",
-  "changelog_v2_0_0_bullet_21": "The app no longer sends crash reports: your data is used only to sign you in and sync your codes."
+  "changelog_v2_0_0_bullet_21": "The app no longer sends crash reports: your data is used only to sign you in and sync your codes.",
+  "changelog_v2_0_0_bullet_22": "You can replay the introduction at any time from Info."
 }

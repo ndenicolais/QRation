@@ -42,6 +42,7 @@ void main() {
     expect(find.text('Version ${AppVersion.current}'), findsOneWidget);
     expect(find.text('Source code'), findsOneWidget);
     expect(find.text('Privacy Policy'), findsOneWidget);
+    expect(find.text('Introduction'), findsOneWidget);
     expect(find.text('Open source licenses'), findsOneWidget);
     expect(
       find.text('Designed and developed by ${AppConstants.developerName}'),
@@ -69,6 +70,8 @@ void main() {
     await _pump(tester);
     await tester.pumpAndSettle();
 
+    await tester.ensureVisible(find.text('Open source licenses'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Open source licenses'));
     await tester.pumpAndSettle();
 

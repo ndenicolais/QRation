@@ -1105,6 +1105,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get info_screen_link_error => 'Couldn\'t open the link';
 
   @override
+  String get info_screen_link_intro => 'Introduction';
+
+  @override
   String info_screen_made_by(String name) {
     return 'Designed and developed by $name';
   }
@@ -1468,4 +1471,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get changelog_v2_0_0_bullet_21 =>
       'The app no longer sends crash reports: your data is used only to sign you in and sync your codes.';
+
+  @override
+  String get changelog_v2_0_0_bullet_22 =>
+      'You can replay the introduction at any time from Info.';
 }

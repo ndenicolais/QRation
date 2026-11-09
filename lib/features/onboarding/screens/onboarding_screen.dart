@@ -14,15 +14,18 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:qration/l10n/app_localizations.dart';
 import 'package:get/get.dart';
 import 'package:ming_cute_icons/ming_cute_icons.dart';
-import 'package:qration/core/routes/app_routes.dart';
 import 'package:qration/core/theme/app_colors.dart';
 import 'package:qration/core/utils/custom_icons.dart';
 import 'package:qration/features/onboarding/models/onboarding_info.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
+/// Swipeable introduction. On first launch [onFinish] records it as seen and
+/// opens the next screen; without it (replay from Info) finishing or skipping
+/// just closes the route and the flag is left untouched.
 class OnboardingScreen extends StatefulWidget {
-  const OnboardingScreen({super.key});
+  const OnboardingScreen({super.key, this.onFinish});
+
+  final Future<void> Function()? onFinish;
 
   @override
   State<OnboardingScreen> createState() => _OnboardingScreenState();
@@ -63,9 +66,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       ];
 
   Future<void> _finish() async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool('seen_onboarding', true);
-    Get.offAllNamed(AppRoutes.welcome);
+    final onFinish = widget.onFinish;
+    if (onFinish != null) {
+      await onFinish();
+    } else {
+      Get.back();
+    }
   }
 
   @override
@@ -76,7 +82,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     final bg = items[_currentPage].backgroundColor;
 
     return PopScope(
-      canPop: false,
+      // First launch has nowhere to go back to; a replay can be closed.
+      canPop: widget.onFinish == null,
       child: Scaffold(
         backgroundColor: bg,
         body: SafeArea(
@@ -209,10 +216,17 @@ class _NavRow extends StatelessWidget {
           child: Semantics(
             button: true,
             child: GestureDetector(
-              onTap: () => controller.nextPage(
-                duration: const Duration(milliseconds: 400),
-                curve: Curves.easeInOut,
-              ),
+              onTap: () {
+                // "Remove animations" on: change page without sliding.
+                if (MediaQuery.disableAnimationsOf(context)) {
+                  controller.jumpToPage(currentPage + 1);
+                } else {
+                  controller.nextPage(
+                    duration: const Duration(milliseconds: 400),
+                    curve: Curves.easeInOut,
+                  );
+                }
+              },
               child: Container(
                 width: 48,
                 height: 48,

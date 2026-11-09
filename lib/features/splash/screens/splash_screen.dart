@@ -17,7 +17,7 @@ import 'package:qration/core/widgets/app_logo.dart';
 import 'package:qration/core/routes/app_routes.dart';
 import 'package:qration/core/theme/app_colors.dart';
 import 'package:qration/features/auth/services/session_store.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:qration/features/onboarding/services/onboarding_store.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -57,9 +57,8 @@ class _SplashScreenState extends State<SplashScreen> {
       _logger.e('Session restore failed: $e');
     }
 
-    final prefs = await SharedPreferences.getInstance();
-    final seenOnboarding = prefs.getBool('seen_onboarding') ?? false;
-    Get.offAllNamed(seenOnboarding ? AppRoutes.welcome : AppRoutes.onboarding);
+    final onboarding = await OnboardingStore.load();
+    Get.offAllNamed(onboarding.seen ? AppRoutes.welcome : AppRoutes.onboarding);
   }
 
   /// Firebase restores the persisted user asynchronously at startup, so

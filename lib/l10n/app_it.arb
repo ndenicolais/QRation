@@ -42,7 +42,7 @@
   "signup_have_account": "Hai già un account?",
   "signup_login": "Accedi",
 
-  "reset_password_title": "Reset password",
+  "reset_password_title": "Reimposta password",
   "reset_password_subtitle": "Inserisci la tua email per ricevere il link di reset",
   "reset_password_email": "Email",
   "reset_password_button": "Invia link di reset",
@@ -270,7 +270,7 @@
   "settings_tile_delete_account": "Elimina Account",
   "settings_title_app": "App",
   "settings_tile_info": "Info",
-  "settings_tile_changelog": "Changelog",
+  "settings_tile_changelog": "Novità",
   "settings_tile_support": "Supporto",
   "settings_tile_share": "Condividi",
 
@@ -372,6 +372,7 @@
   "info_screen_link_contact": "Contattami",
   "info_screen_link_licenses": "Licenze open source",
   "info_screen_link_error": "Impossibile aprire il link",
+  "info_screen_link_intro": "Introduzione",
   "info_screen_made_by": "Ideata e sviluppata da {name}",
 
   "policy_screen_title": "Privacy Policy",
@@ -484,5 +485,6 @@
   "changelog_v2_0_0_bullet_18": "Nella schermata Info un messaggio avvisa se un link non si apre, e l'email allo sviluppatore ha già l'oggetto compilato.",
   "changelog_v2_0_0_bullet_19": "Chi ha già effettuato l'accesso non rivede più l'introduzione all'avvio.",
   "changelog_v2_0_0_bullet_20": "Per eliminare l'account ora devi prima confermare la tua identità, così l'eliminazione non può interrompersi a metà lasciando un account vuoto.",
-  "changelog_v2_0_0_bullet_21": "L'app non invia più segnalazioni automatiche degli errori: i tuoi dati servono solo per l'accesso e la sincronizzazione dei codici."
+  "changelog_v2_0_0_bullet_21": "L'app non invia più segnalazioni automatiche degli errori: i tuoi dati servono solo per l'accesso e la sincronizzazione dei codici.",
+  "changelog_v2_0_0_bullet_22": "Puoi rivedere l'introduzione in qualsiasi momento da Info."
 }

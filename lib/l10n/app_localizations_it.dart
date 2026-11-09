@@ -126,7 +126,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get signup_login => 'Accedi';
 
   @override
-  String get reset_password_title => 'Reset password';
+  String get reset_password_title => 'Reimposta password';
 
   @override
   String get reset_password_subtitle =>
@@ -811,7 +811,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get settings_tile_info => 'Info';
 
   @override
-  String get settings_tile_changelog => 'Changelog';
+  String get settings_tile_changelog => 'Novità';
 
   @override
   String get settings_tile_support => 'Supporto';
@@ -1123,6 +1123,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get info_screen_link_error => 'Impossibile aprire il link';
+
+  @override
+  String get info_screen_link_intro => 'Introduzione';
 
   @override
   String info_screen_made_by(String name) {
@@ -1490,4 +1493,8 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get changelog_v2_0_0_bullet_21 =>
       'L\'app non invia più segnalazioni automatiche degli errori: i tuoi dati servono solo per l\'accesso e la sincronizzazione dei codici.';
+
+  @override
+  String get changelog_v2_0_0_bullet_22 =>
+      'Puoi rivedere l\'introduzione in qualsiasi momento da Info.';
 }

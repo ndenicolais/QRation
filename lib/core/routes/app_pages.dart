@@ -26,6 +26,7 @@ import 'package:qration/features/codes/models/code_model.dart';
 import 'package:qration/features/codes/models/code_social_model.dart';
 import 'package:qration/features/home/screens/home_screen.dart';
 import 'package:qration/features/onboarding/screens/onboarding_screen.dart';
+import 'package:qration/features/onboarding/services/onboarding_store.dart';
 import 'package:qration/features/settings/screens/database_screen.dart';
 import 'package:qration/features/settings/screens/info_screen.dart';
 import 'package:qration/features/settings/screens/privacy_policy_screen.dart';
@@ -43,6 +44,10 @@ class AppPages {
     ),
     GetPage(
       name: AppRoutes.onboarding,
+      page: () => const OnboardingScreen(onFinish: _completeOnboarding),
+    ),
+    GetPage(
+      name: AppRoutes.onboardingReplay,
       page: () => const OnboardingScreen(),
     ),
     GetPage(
@@ -127,6 +132,12 @@ class AppPages {
       page: () => const SupportScreen(),
     ),
   ];
+
+  /// End of the first-launch introduction: remember it and open Welcome.
+  static Future<void> _completeOnboarding() async {
+    await (await OnboardingStore.load()).markSeen();
+    Get.offAllNamed(AppRoutes.welcome);
+  }
 
   static final GetPage unknownRoute = GetPage(
     name: AppRoutes.home,
