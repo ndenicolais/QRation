@@ -248,6 +248,12 @@ abstract class AppLocalizations {
   /// **'Continue with Google'**
   String get login_google;
 
+  /// No description provided for @auth_privacy_notice.
+  ///
+  /// In en, this message translates to:
+  /// **'By continuing you confirm you are at least 14 and have read the privacy policy.'**
+  String get auth_privacy_notice;
+
   /// No description provided for @login_no_account.
   ///
   /// In en, this message translates to:
@@ -2156,6 +2162,12 @@ abstract class AppLocalizations {
   /// **'Open source licenses'**
   String get info_screen_link_licenses;
 
+  /// No description provided for @info_screen_link_error.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the link'**
+  String get info_screen_link_error;
+
   /// No description provided for @info_screen_made_by.
   ///
   /// In en, this message translates to:
@@ -2444,6 +2456,24 @@ abstract class AppLocalizations {
   /// **'Delete'**
   String get delete_d_title;
 
+  /// No description provided for @delete_reauth_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm it\'s you'**
+  String get delete_reauth_title;
+
+  /// No description provided for @delete_reauth_message.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password to delete your account.'**
+  String get delete_reauth_message;
+
+  /// No description provided for @delete_reauth_wrong_password.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong password. Try again.'**
+  String get delete_reauth_wrong_password;
+
   /// No description provided for @delete_d_description.
   ///
   /// In en, this message translates to:
@@ -2731,6 +2761,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The Wi-Fi password is no longer written to the app logs when connecting to a network.'**
   String get changelog_v2_0_0_bullet_16;
+
+  /// No description provided for @changelog_v2_0_0_bullet_17.
+  ///
+  /// In en, this message translates to:
+  /// **'Login and sign-up show the minimum age and a link to the privacy policy, which you can read before creating an account.'**
+  String get changelog_v2_0_0_bullet_17;
+
+  /// No description provided for @changelog_v2_0_0_bullet_18.
+  ///
+  /// In en, this message translates to:
+  /// **'In the Info screen, a message tells you when a link can\'t be opened, and the email to the developer comes with the subject already filled in.'**
+  String get changelog_v2_0_0_bullet_18;
+
+  /// No description provided for @changelog_v2_0_0_bullet_19.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed-in users no longer see the introduction again at startup.'**
+  String get changelog_v2_0_0_bullet_19;
+
+  /// No description provided for @changelog_v2_0_0_bullet_20.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting your account now asks you to confirm it\'s you first, so the deletion can\'t stop halfway and leave an empty account behind.'**
+  String get changelog_v2_0_0_bullet_20;
 }
 
 class _AppLocalizationsDelegate

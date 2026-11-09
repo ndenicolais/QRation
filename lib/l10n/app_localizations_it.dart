@@ -89,6 +89,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get login_google => 'Continua con Google';
 
   @override
+  String get auth_privacy_notice =>
+      'Continuando confermi di avere almeno 14 anni e di aver letto l\'informativa sulla privacy.';
+
+  @override
   String get login_no_account => 'Non hai un account?';
 
   @override
@@ -1118,6 +1122,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get info_screen_link_licenses => 'Licenze open source';
 
   @override
+  String get info_screen_link_error => 'Impossibile aprire il link';
+
+  @override
   String info_screen_made_by(String name) {
     return 'Ideata e sviluppata da $name';
   }
@@ -1291,6 +1298,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get delete_d_title => 'Elimina';
 
   @override
+  String get delete_reauth_title => 'Conferma la tua identità';
+
+  @override
+  String get delete_reauth_message =>
+      'Inserisci la password per eliminare l\'account.';
+
+  @override
+  String get delete_reauth_wrong_password => 'Password errata. Riprova.';
+
+  @override
   String get delete_d_description =>
       'L\'account e tutti i codici salvati verranno eliminati definitivamente. L\'operazione è irreversibile.';
 
@@ -1453,4 +1470,20 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get changelog_v2_0_0_bullet_16 =>
       'La password del Wi-Fi non viene più scritta nei log dell\'app durante la connessione alla rete.';
+
+  @override
+  String get changelog_v2_0_0_bullet_17 =>
+      'Accesso e registrazione mostrano l\'età minima e il link all\'informativa privacy, leggibile prima di creare un account.';
+
+  @override
+  String get changelog_v2_0_0_bullet_18 =>
+      'Nella schermata Info un messaggio avvisa se un link non si apre, e l\'email allo sviluppatore ha già l\'oggetto compilato.';
+
+  @override
+  String get changelog_v2_0_0_bullet_19 =>
+      'Chi ha già effettuato l\'accesso non rivede più l\'introduzione all\'avvio.';
+
+  @override
+  String get changelog_v2_0_0_bullet_20 =>
+      'Per eliminare l\'account ora devi prima confermare la tua identità, così l\'eliminazione non può interrompersi a metà lasciando un account vuoto.';
 }

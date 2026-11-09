@@ -89,6 +89,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get login_google => 'Continue with Google';
 
   @override
+  String get auth_privacy_notice =>
+      'By continuing you confirm you are at least 14 and have read the privacy policy.';
+
+  @override
   String get login_no_account => 'Don\'t have an account?';
 
   @override
@@ -1098,6 +1102,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get info_screen_link_licenses => 'Open source licenses';
 
   @override
+  String get info_screen_link_error => 'Couldn\'t open the link';
+
+  @override
   String info_screen_made_by(String name) {
     return 'Designed and developed by $name';
   }
@@ -1270,6 +1277,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get delete_d_title => 'Delete';
 
   @override
+  String get delete_reauth_title => 'Confirm it\'s you';
+
+  @override
+  String get delete_reauth_message =>
+      'Enter your password to delete your account.';
+
+  @override
+  String get delete_reauth_wrong_password => 'Wrong password. Try again.';
+
+  @override
   String get delete_d_description =>
       'Your account and all the codes saved to it will be permanently deleted. This action cannot be undone.';
 
@@ -1431,4 +1448,20 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get changelog_v2_0_0_bullet_16 =>
       'The Wi-Fi password is no longer written to the app logs when connecting to a network.';
+
+  @override
+  String get changelog_v2_0_0_bullet_17 =>
+      'Login and sign-up show the minimum age and a link to the privacy policy, which you can read before creating an account.';
+
+  @override
+  String get changelog_v2_0_0_bullet_18 =>
+      'In the Info screen, a message tells you when a link can\'t be opened, and the email to the developer comes with the subject already filled in.';
+
+  @override
+  String get changelog_v2_0_0_bullet_19 =>
+      'Signed-in users no longer see the introduction again at startup.';
+
+  @override
+  String get changelog_v2_0_0_bullet_20 =>
+      'Deleting your account now asks you to confirm it\'s you first, so the deletion can\'t stop halfway and leave an empty account behind.';
 }

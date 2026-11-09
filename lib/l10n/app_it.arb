@@ -28,6 +28,7 @@
   "login_button": "Accedi",
   "login_or": "oppure continua con",
   "login_google": "Continua con Google",
+  "auth_privacy_notice": "Continuando confermi di avere almeno 14 anni e di aver letto l'informativa sulla privacy.",
   "login_no_account": "Non hai un account?",
   "login_signup": "Registrati",
 
@@ -370,6 +371,7 @@
   "info_screen_link_website": "Sito web",
   "info_screen_link_contact": "Contattami",
   "info_screen_link_licenses": "Licenze open source",
+  "info_screen_link_error": "Impossibile aprire il link",
   "info_screen_made_by": "Ideata e sviluppata da {name}",
 
   "policy_screen_title": "Privacy Policy",
@@ -421,6 +423,9 @@
 
   "delete_title": "Elimina Account",
   "delete_d_title": "Elimina",
+  "delete_reauth_title": "Conferma la tua identità",
+  "delete_reauth_message": "Inserisci la password per eliminare l'account.",
+  "delete_reauth_wrong_password": "Password errata. Riprova.",
   "delete_d_description": "L'account e tutti i codici salvati verranno eliminati definitivamente. L'operazione è irreversibile.",
 
   "custom_picker_field_date_text": "Seleziona Data",
@@ -474,5 +479,9 @@
   "changelog_v2_0_0_bullet_13": "Il Profilo non mostra più l'ID tecnico dell'account.",
   "changelog_v2_0_0_bullet_14": "Il ripristino del backup è più sicuro: un file selezionato non può più essere usato per accedere ad altri file del dispositivo.",
   "changelog_v2_0_0_bullet_15": "La connessione alla rete di un codice Wi-Fi ora mostra un messaggio di errore quando non riesce, invece di confermarla sempre.",
-  "changelog_v2_0_0_bullet_16": "La password del Wi-Fi non viene più scritta nei log dell'app durante la connessione alla rete."
+  "changelog_v2_0_0_bullet_16": "La password del Wi-Fi non viene più scritta nei log dell'app durante la connessione alla rete.",
+  "changelog_v2_0_0_bullet_17": "Accesso e registrazione mostrano l'età minima e il link all'informativa privacy, leggibile prima di creare un account.",
+  "changelog_v2_0_0_bullet_18": "Nella schermata Info un messaggio avvisa se un link non si apre, e l'email allo sviluppatore ha già l'oggetto compilato.",
+  "changelog_v2_0_0_bullet_19": "Chi ha già effettuato l'accesso non rivede più l'introduzione all'avvio.",
+  "changelog_v2_0_0_bullet_20": "Per eliminare l'account ora devi prima confermare la tua identità, così l'eliminazione non può interrompersi a metà lasciando un account vuoto."
 }

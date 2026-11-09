@@ -38,6 +38,7 @@
   "login_button": "Log In",
   "login_or": "or continue with",
   "login_google": "Continue with Google",
+  "auth_privacy_notice": "By continuing you confirm you are at least 14 and have read the privacy policy.",
   "login_no_account": "Don't have an account?",
   "login_signup": "Sign up",
 
@@ -387,6 +388,7 @@
   "info_screen_link_website": "Website",
   "info_screen_link_contact": "Contact me",
   "info_screen_link_licenses": "Open source licenses",
+  "info_screen_link_error": "Couldn't open the link",
   "info_screen_made_by": "Designed and developed by {name}",
   "@info_screen_made_by": {
     "placeholders": {
@@ -456,6 +458,9 @@
 
   "delete_title": "Delete Account",
   "delete_d_title": "Delete",
+  "delete_reauth_title": "Confirm it's you",
+  "delete_reauth_message": "Enter your password to delete your account.",
+  "delete_reauth_wrong_password": "Wrong password. Try again.",
   "delete_d_description": "Your account and all the codes saved to it will be permanently deleted. This action cannot be undone.",
 
   "custom_picker_field_date_text": "Select Date",
@@ -509,5 +514,9 @@
   "changelog_v2_0_0_bullet_13": "The Profile no longer shows the technical account ID.",
   "changelog_v2_0_0_bullet_14": "Restoring a backup is safer: a selected file can no longer be used to reach other files on the device.",
   "changelog_v2_0_0_bullet_15": "Connecting to a Wi-Fi code's network now shows an error message when the connection fails, instead of always confirming it.",
-  "changelog_v2_0_0_bullet_16": "The Wi-Fi password is no longer written to the app logs when connecting to a network."
+  "changelog_v2_0_0_bullet_16": "The Wi-Fi password is no longer written to the app logs when connecting to a network.",
+  "changelog_v2_0_0_bullet_17": "Login and sign-up show the minimum age and a link to the privacy policy, which you can read before creating an account.",
+  "changelog_v2_0_0_bullet_18": "In the Info screen, a message tells you when a link can't be opened, and the email to the developer comes with the subject already filled in.",
+  "changelog_v2_0_0_bullet_19": "Signed-in users no longer see the introduction again at startup.",
+  "changelog_v2_0_0_bullet_20": "Deleting your account now asks you to confirm it's you first, so the deletion can't stop halfway and leave an empty account behind."
 }
