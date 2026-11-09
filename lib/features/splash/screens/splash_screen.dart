@@ -39,14 +39,8 @@ class _SplashScreenState extends State<SplashScreen> {
     await Future.delayed(const Duration(milliseconds: 350));
     if (!mounted) return;
 
-    final prefs = await SharedPreferences.getInstance();
-    final seenOnboarding = prefs.getBool('seen_onboarding') ?? false;
-
-    if (!seenOnboarding) {
-      Get.offAllNamed(AppRoutes.onboarding);
-      return;
-    }
-
+    // A remembered session goes straight to Home, before the onboarding
+    // check: signed-in users (e.g. after an update) never see the intro.
     try {
       final session = SessionStore();
       final rememberedUid = await session.rememberedUserId();
@@ -63,7 +57,9 @@ class _SplashScreenState extends State<SplashScreen> {
       _logger.e('Session restore failed: $e');
     }
 
-    Get.offAllNamed(AppRoutes.welcome);
+    final prefs = await SharedPreferences.getInstance();
+    final seenOnboarding = prefs.getBool('seen_onboarding') ?? false;
+    Get.offAllNamed(seenOnboarding ? AppRoutes.welcome : AppRoutes.onboarding);
   }
 
   /// Firebase restores the persisted user asynchronously at startup, so
