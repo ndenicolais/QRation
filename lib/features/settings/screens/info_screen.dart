@@ -17,6 +17,7 @@ import 'package:qration/core/constants/app_constants.dart';
 import 'package:qration/core/constants/app_version.dart';
 import 'package:qration/core/routes/app_routes.dart';
 import 'package:qration/core/theme/app_radius.dart';
+import 'package:qration/core/widgets/app_toast.dart';
 import 'package:qration/core/widgets/section_card.dart';
 import 'package:qration/features/settings/widgets/settings_tiles.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -42,59 +43,67 @@ class InfoScreen extends StatelessWidget {
       body: SafeArea(
         child: SingleChildScrollView(
           padding: EdgeInsets.fromLTRB(16, 8, 16, 24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: 20,
-            children: [
-              const _AppHeader(),
-              SectionCard(
-                title: l10n.info_screen_about_title,
-                icon: MingCuteIcons.mgc_information_fill,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: 10,
-                  children: [
-                    Text(
-                      l10n.info_screen_about_text,
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                            height: 1.5,
-                          ),
-                    ),
-                    Text(
-                      l10n.info_screen_origin_description,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            height: 1.5,
-                          ),
-                    ),
-                  ],
-                ),
-              ),
-              Column(
+          // Limited width on tablets, centered.
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 600),
+              child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: 20,
                 children: [
-                  SectionHeader(
-                    title: l10n.info_screen_features_title,
-                    icon: MingCuteIcons.mgc_sparkles_fill,
+                  const _AppHeader(),
+                  SectionCard(
+                    title: l10n.info_screen_about_title,
+                    icon: MingCuteIcons.mgc_information_fill,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      spacing: 10,
+                      children: [
+                        Text(
+                          l10n.info_screen_about_text,
+                          style:
+                              Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                    height: 1.5,
+                                  ),
+                        ),
+                        Text(
+                          l10n.info_screen_origin_description,
+                          style:
+                              Theme.of(context).textTheme.bodySmall?.copyWith(
+                                    height: 1.5,
+                                  ),
+                        ),
+                      ],
+                    ),
                   ),
-                  const _FeatureGrid(),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      SectionHeader(
+                        title: l10n.info_screen_features_title,
+                        icon: MingCuteIcons.mgc_sparkles_fill,
+                      ),
+                      const _FeatureGrid(),
+                    ],
+                  ),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      SectionHeader(
+                        title: l10n.info_screen_links_title,
+                        icon: MingCuteIcons.mgc_link_fill,
+                      ),
+                      const _LinksCard(),
+                    ],
+                  ),
+                  Text(
+                    l10n.info_screen_made_by(AppConstants.developerName),
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
                 ],
               ),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  SectionHeader(
-                    title: l10n.info_screen_links_title,
-                    icon: MingCuteIcons.mgc_link_fill,
-                  ),
-                  const _LinksCard(),
-                ],
-              ),
-              Text(
-                l10n.info_screen_made_by(AppConstants.developerName),
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-            ],
+            ),
           ),
         ),
       ),
@@ -251,19 +260,19 @@ class _LinksCard extends StatelessWidget {
         icon: MingCuteIcons.mgc_github_fill,
         title: l10n.info_screen_link_source,
         trailingIcon: MingCuteIcons.mgc_external_link_line,
-        onTap: () => _open(AppConstants.uriGithubRepository),
+        onTap: () => _open(context, AppConstants.uriGithubRepository),
       ),
       SettingsNavTile(
         icon: MingCuteIcons.mgc_world_2_fill,
         title: l10n.info_screen_link_website,
         trailingIcon: MingCuteIcons.mgc_external_link_line,
-        onTap: () => _open(AppConstants.uriGithubLink),
+        onTap: () => _open(context, AppConstants.uriGithubLink),
       ),
       SettingsNavTile(
         icon: MingCuteIcons.mgc_mail_fill,
         title: l10n.info_screen_link_contact,
         trailingIcon: MingCuteIcons.mgc_external_link_line,
-        onTap: () => launchUrl(AppConstants.uriMail),
+        onTap: () => _open(context, AppConstants.uriMail),
       ),
       SettingsNavTile(
         icon: MingCuteIcons.mgc_safe_lock_fill,
@@ -298,6 +307,15 @@ class _LinksCard extends StatelessWidget {
     );
   }
 
-  Future<void> _open(Uri uri) =>
-      launchUrl(uri, mode: LaunchMode.externalApplication);
+  /// Opens [uri] outside the app; shows an error toast when no app can
+  /// handle it (`launchUrl` returns false or throws).
+  Future<void> _open(BuildContext context, Uri uri) async {
+    // Read the string before the async gap.
+    final error = AppLocalizations.of(context)!.info_screen_link_error;
+    var opened = false;
+    try {
+      opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } catch (_) {}
+    if (!opened && context.mounted) showErrorToast(context, error);
+  }
 }

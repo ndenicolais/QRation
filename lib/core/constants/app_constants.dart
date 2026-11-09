@@ -22,7 +22,11 @@ class AppConstants {
   static final DateTime privacyPolicyUpdatedAt = DateTime(2026, 10, 2);
 
   // URI
-  static final Uri uriMail = Uri(scheme: 'mailto', path: developerEmail);
+  static final Uri uriMail = Uri(
+    scheme: 'mailto',
+    path: developerEmail,
+    query: 'subject=QRation',
+  );
   static final Uri uriGithubProfile =
       Uri.parse('https://github.com/ndenicolais');
   static final Uri uriGithubLink = Uri.parse('https://ndenicolais.github.io/');

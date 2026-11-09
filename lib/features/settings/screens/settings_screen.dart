@@ -18,6 +18,7 @@ import 'package:qration/features/auth/controllers/auth_controller.dart';
 import 'package:qration/features/settings/controllers/settings_controller.dart';
 import 'package:qration/features/settings/widgets/settings_tiles.dart';
 import 'package:qration/core/constants/app_constants.dart';
+import 'package:qration/core/constants/app_version.dart';
 import 'package:qration/core/routes/app_routes.dart';
 import 'package:qration/core/widgets/app_changelog_dialog.dart';
 import 'package:share_plus/share_plus.dart';
@@ -221,6 +222,7 @@ class SettingsScreenState extends State<SettingsScreen> {
         SettingsNavTile(
           icon: MingCuteIcons.mgc_information_fill,
           title: l10n.settings_tile_info,
+          subtitle: '${l10n.info_screen_version_text} ${AppVersion.current}',
           onTap: () => Get.toNamed(AppRoutes.settingsInfo),
         ),
         SettingsNavTile(
