@@ -19,6 +19,7 @@ import 'package:qration/core/widgets/app_button.dart';
 import 'package:qration/core/widgets/app_textfield.dart';
 import 'package:qration/features/auth/controllers/auth_controller.dart';
 import 'package:qration/features/auth/widgets/auth_divider.dart';
+import 'package:qration/features/auth/widgets/auth_privacy_notice.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
@@ -134,7 +135,9 @@ class LoginScreen extends StatelessWidget {
                       icon: MingCuteIcons.mgc_google_fill,
                       onPressed: controller.loginWithGoogle,
                     )),
-                const SizedBox(height: 32),
+                const SizedBox(height: 16),
+                const AuthPrivacyNotice(),
+                const SizedBox(height: 16),
                 Center(
                   child: TextButton(
                     onPressed: () => Get.toNamed(AppRoutes.signup),
