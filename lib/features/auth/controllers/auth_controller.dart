@@ -244,10 +244,25 @@ class AuthController extends GetxController {
 
   // ─── DELETE ACCOUNT ──────────────────────────────────────────────────────
 
-  Future<void> deleteAccount() async {
+  /// Whether the signed-in user has an email/password account, so account
+  /// deletion must ask for the password instead of the Google account picker.
+  bool get signedInWithPassword =>
+      _auth.currentUser?.providerData
+          .any((info) => info.providerId == EmailAuthProvider.PROVIDER_ID) ??
+      false;
+
+  /// Deletes the codes, the profile and the Firebase Auth user.
+  ///
+  /// The user is re-authenticated first ([password] for email accounts, the
+  /// Google account picker otherwise): Firebase refuses `user.delete()`
+  /// without a recent sign-in, and checking it up front means a failure never
+  /// leaves the data deleted while the account still exists. Returns `false`
+  /// when the user closes the Google picker. Safe to retry after a failure.
+  Future<bool> deleteAccount({String? password}) async {
     final user = _auth.currentUser;
-    if (user == null) return;
+    if (user == null) return false;
     try {
+      if (!await _reauthenticate(user, password)) return false;
       final codesSnap = await _firestore
           .collection('users')
           .doc(user.uid)
@@ -259,10 +274,37 @@ class AuthController extends GetxController {
       await _firestore.collection('users').doc(user.uid).delete();
       await user.delete();
       await logout();
+      return true;
     } catch (e) {
       _logger.e('Delete account error: $e');
       rethrow;
     }
+  }
+
+  /// Returns `false` if the Google account picker was closed.
+  Future<bool> _reauthenticate(User user, String? password) async {
+    final AuthCredential credential;
+    if (signedInWithPassword) {
+      if (password == null) {
+        throw ArgumentError.notNull('password');
+      }
+      credential =
+          EmailAuthProvider.credential(email: user.email!, password: password);
+    } else {
+      await _ensureGoogleSignIn();
+      final GoogleSignInAccount googleUser;
+      try {
+        googleUser = await _googleSignIn.authenticate();
+      } on GoogleSignInException catch (e) {
+        if (e.code == GoogleSignInExceptionCode.canceled) return false;
+        rethrow;
+      }
+      credential = GoogleAuthProvider.credential(
+        idToken: googleUser.authentication.idToken,
+      );
+    }
+    await user.reauthenticateWithCredential(credential);
+    return true;
   }
 
   // ─── HELPERS ─────────────────────────────────────────────────────────────

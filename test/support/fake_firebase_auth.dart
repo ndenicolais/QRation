@@ -18,7 +18,30 @@ class FakeUser extends Fake implements User {
     this.email,
     this.displayName,
     this.photoURL,
+    this.providerIds = const ['password'],
+    this.reauthError,
   });
+
+  /// Sign-in providers of the account (`password`, `google.com`).
+  final List<String> providerIds;
+
+  /// Thrown by [reauthenticateWithCredential] when set (e.g. wrong password).
+  final FirebaseAuthException? reauthError;
+
+  /// Credential of the last successful re-authentication.
+  AuthCredential? reauthCredential;
+
+  @override
+  List<UserInfo> get providerData =>
+      [for (final id in providerIds) _FakeUserInfo(id)];
+
+  @override
+  Future<UserCredential> reauthenticateWithCredential(
+      AuthCredential credential) async {
+    if (reauthError != null) throw reauthError!;
+    reauthCredential = credential;
+    return _FakeUserCredential(this);
+  }
 
   @override
   final String uid;
@@ -34,6 +57,13 @@ class FakeUser extends Fake implements User {
 
   @override
   Future<void> delete() async => deleted = true;
+}
+
+class _FakeUserInfo extends Fake implements UserInfo {
+  _FakeUserInfo(this.providerId);
+
+  @override
+  final String providerId;
 }
 
 class _FakeUserCredential extends Fake implements UserCredential {

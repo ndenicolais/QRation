@@ -21,6 +21,7 @@ import 'package:qration/core/widgets/app_toast.dart';
 import 'package:qration/features/auth/controllers/auth_controller.dart';
 import 'package:qration/features/user/models/user_model.dart';
 import 'package:qration/features/user/widgets/account_info_card.dart';
+import 'package:qration/features/user/widgets/reauth_password_dialog.dart';
 
 class UserScreen extends StatefulWidget {
   const UserScreen({super.key});
@@ -63,19 +64,36 @@ class _UserScreenState extends State<UserScreen> {
   }
 
   Future<void> _deleteAccount() async {
+    String? password;
+    if (_authCtrl.signedInWithPassword) {
+      password = await ReauthPasswordDialog.show(context);
+      if (password == null || !mounted) return;
+    }
     setState(() => _deleting = true);
     try {
-      await _authCtrl.deleteAccount();
+      final deleted = await _authCtrl.deleteAccount(password: password);
       if (!mounted) return;
+      if (!deleted) {
+        setState(() => _deleting = false);
+        return;
+      }
       showSuccessToast(
         context,
         AppLocalizations.of(context)!.toast_delete_success,
       );
       Get.offAllNamed(AppRoutes.welcome);
-    } catch (_) {
+    } catch (e) {
       if (!mounted) return;
       setState(() => _deleting = false);
-      showErrorToast(context, AppLocalizations.of(context)!.toast_delete_error);
+      final l10n = AppLocalizations.of(context)!;
+      final wrongPassword = e is FirebaseAuthException &&
+          (e.code == 'wrong-password' || e.code == 'invalid-credential');
+      showErrorToast(
+        context,
+        wrongPassword
+            ? l10n.delete_reauth_wrong_password
+            : l10n.toast_delete_error,
+      );
     }
   }
 

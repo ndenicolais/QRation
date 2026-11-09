@@ -8,6 +8,7 @@
 // Contact: ndn21dev@gmail.com
 // GitHub: https://github.com/ndenicolais
 
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import '../../../support/fake_firebase_auth.dart';
@@ -282,23 +283,91 @@ void main() {
     verify(() => googleSignIn.signOut()).called(1);
   });
 
-  test('deleteAccount removes codes and profile, then logs out', () async {
-    when(() => googleSignIn.signOut()).thenAnswer((_) async {});
-    await registerUserDoc('uid-1', email);
-    final codes =
-        firestore.collection('users').doc('uid-1').collection('codes');
-    await codes.add({'rawValue': 'a'});
-    await codes.add({'rawValue': 'b'});
-    final controller = createController(signedIn: true);
+  group('deleteAccount', () {
+    late CollectionReference<Map<String, dynamic>> codes;
 
-    await controller.deleteAccount();
+    setUp(() async {
+      when(() => googleSignIn.signOut()).thenAnswer((_) async {});
+      await registerUserDoc('uid-1', email);
+      codes = firestore.collection('users').doc('uid-1').collection('codes');
+      await codes.add({'rawValue': 'a'});
+      await codes.add({'rawValue': 'b'});
+    });
 
-    expect((await codes.get()).docs, isEmpty);
-    expect(
-      (await firestore.collection('users').doc('uid-1').get()).exists,
-      isFalse,
-    );
-    expect(routes, [AppRoutes.welcome]);
+    Future<bool> profileExists() async =>
+        (await firestore.collection('users').doc('uid-1').get()).exists;
+
+    test('re-authenticates with the password, then deletes everything',
+        () async {
+      final user = FakeUser(uid: 'uid-1', email: email);
+      final controller = createController(user: user, signedIn: true);
+
+      expect(controller.signedInWithPassword, isTrue);
+      expect(await controller.deleteAccount(password: 'secret'), isTrue);
+
+      expect(user.reauthCredential, isA<EmailAuthCredential>());
+      expect((await codes.get()).docs, isEmpty);
+      expect(await profileExists(), isFalse);
+      expect(user.deleted, isTrue);
+      expect(routes, [AppRoutes.welcome]);
+    });
+
+    test('wrong password deletes nothing', () async {
+      final user = FakeUser(
+        uid: 'uid-1',
+        email: email,
+        reauthError: FirebaseAuthException(code: 'invalid-credential'),
+      );
+      final controller = createController(user: user, signedIn: true);
+
+      await expectLater(
+        controller.deleteAccount(password: 'wrong'),
+        throwsA(isA<FirebaseAuthException>()),
+      );
+
+      expect((await codes.get()).docs, hasLength(2));
+      expect(await profileExists(), isTrue);
+      expect(user.deleted, isFalse);
+      expect(routes, isEmpty);
+    });
+
+    test('Google accounts re-authenticate through the account picker',
+        () async {
+      final account = MockGoogleSignInAccount();
+      when(() => googleSignIn.authenticate()).thenAnswer((_) async => account);
+      when(() => account.authentication)
+          .thenReturn(const GoogleSignInAuthentication(idToken: 'id'));
+      final user = FakeUser(
+        uid: 'uid-1',
+        email: email,
+        providerIds: const ['google.com'],
+      );
+      final controller = createController(user: user, signedIn: true);
+
+      expect(controller.signedInWithPassword, isFalse);
+      expect(await controller.deleteAccount(), isTrue);
+
+      expect(user.reauthCredential, isA<OAuthCredential>());
+      expect(user.deleted, isTrue);
+    });
+
+    test('closing the Google picker deletes nothing', () async {
+      when(() => googleSignIn.authenticate()).thenThrow(
+        const GoogleSignInException(code: GoogleSignInExceptionCode.canceled),
+      );
+      final user = FakeUser(
+        uid: 'uid-1',
+        email: email,
+        providerIds: const ['google.com'],
+      );
+      final controller = createController(user: user, signedIn: true);
+
+      expect(await controller.deleteAccount(), isFalse);
+
+      expect((await codes.get()).docs, hasLength(2));
+      expect(user.deleted, isFalse);
+      expect(routes, isEmpty);
+    });
   });
 
   test('getUserDetails reads the profile of the signed-in user', () async {
