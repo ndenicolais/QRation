@@ -79,7 +79,6 @@ QRation is distributed as an APK on [GitHub Releases](https://github.com/ndenico
 | State management | GetX |
 | Cloud database | Cloud Firestore |
 | Authentication | Firebase Auth + Google Sign In |
-| Crash reporting | Firebase Crashlytics |
 | Local persistence | SharedPreferences |
 | QR scanning | mobile_scanner |
 | QR generation | pretty_qr_code |

@@ -2219,7 +2219,7 @@ abstract class AppLocalizations {
   /// No description provided for @policy_section_data_text.
   ///
   /// In en, this message translates to:
-  /// **'• Account: email, name and registration date. With Google sign-in we receive the name, email and profile photo of your Google account. Your password is handled by Firebase Authentication and is never visible to the developer.\n• Codes: for each scanned or created code we save its content (which may include personal data such as contacts, locations, events or Wi-Fi passwords), type, date, source (scanned or created), favorite flag, notes, graphic style and linked social network. The logo chosen for a code stays on your device: only the file path is saved to your account.\n• Crash reports: if the app closes because of an error, Firebase Crashlytics receives a technical report with the error details, device model, system and app version and a random installation identifier.\n• On your device: preferences such as language, theme and accent color, scanner sound and vibration, “remember me”, the screens and release notes you have already seen and the date of your last backup.'**
+  /// **'• Account: email, name and registration date. With Google sign-in we receive the name, email and profile photo of your Google account. Your password is handled by Firebase Authentication and is never visible to the developer.\n• Codes: for each scanned or created code we save its content (which may include personal data such as contacts, locations, events or Wi-Fi passwords), type, date, source (scanned or created), favorite flag, notes, graphic style and linked social network. The logo chosen for a code stays on your device: only the file path is saved to your account.\n• On your device: preferences such as language, theme and accent color, scanner sound and vibration, “remember me”, the screens and release notes you have already seen and the date of your last backup.'**
   String get policy_section_data_text;
 
   /// No description provided for @policy_section_use_title.
@@ -2231,7 +2231,7 @@ abstract class AppLocalizations {
   /// No description provided for @policy_section_use_text.
   ///
   /// In en, this message translates to:
-  /// **'Data is used only to make the app work: sign you in, save and sync your codes, show them in History and Favorites and generate the files you export. Crash reports are used only to fix problems in the app. We do not use data for profiling or advertising.'**
+  /// **'Data is used only to make the app work: sign you in, save and sync your codes, show them in History and Favorites and generate the files you export. We do not use data for profiling or advertising, and the app sends no automatic crash reports.'**
   String get policy_section_use_text;
 
   /// No description provided for @policy_section_storage_title.
@@ -2243,7 +2243,7 @@ abstract class AppLocalizations {
   /// No description provided for @policy_section_storage_text.
   ///
   /// In en, this message translates to:
-  /// **'Account and codes are stored on Google Firebase (Authentication and Cloud Firestore), crash reports on Firebase Crashlytics: services by Google LLC that may process data outside the European Union with the safeguards set out in their terms. Your data is tied to your account and is not visible to other users. To allow offline use, a copy of your codes is also kept on your device. The map used to pick a location loads its images from OpenStreetMap, which receives your device\'s IP address but no account data.'**
+  /// **'Account and codes are stored on Google Firebase (Authentication and Cloud Firestore), services by Google LLC that may process data outside the European Union with the safeguards set out in their terms. Your data is tied to your account and is not visible to other users. To allow offline use, a copy of your codes is also kept on your device. The map used to pick a location loads its images from OpenStreetMap, which receives your device\'s IP address but no account data.'**
   String get policy_section_storage_text;
 
   /// No description provided for @policy_section_device_title.
@@ -2279,7 +2279,7 @@ abstract class AppLocalizations {
   /// No description provided for @policy_section_retention_text.
   ///
   /// In en, this message translates to:
-  /// **'We keep your account and codes as long as your account exists; you can delete single codes at any time from History. From Settings > Profile > Delete account you can delete the account and all codes; you can export a copy first from Settings > Database. Crash reports are deleted automatically after 90 days. Preferences and logos on your device are removed when you uninstall the app.'**
+  /// **'We keep your account and codes as long as your account exists; you can delete single codes at any time from History. From Settings > Profile > Delete account you can delete the account and all codes; you can export a copy first from Settings > Database. Preferences and logos on your device are removed when you uninstall the app.'**
   String get policy_section_retention_text;
 
   /// No description provided for @policy_section_rights_title.
@@ -2785,6 +2785,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Deleting your account now asks you to confirm it\'s you first, so the deletion can\'t stop halfway and leave an empty account behind.'**
   String get changelog_v2_0_0_bullet_20;
+
+  /// No description provided for @changelog_v2_0_0_bullet_21.
+  ///
+  /// In en, this message translates to:
+  /// **'The app no longer sends crash reports: your data is used only to sign you in and sync your codes.'**
+  String get changelog_v2_0_0_bullet_21;
 }
 
 class _AppLocalizationsDelegate

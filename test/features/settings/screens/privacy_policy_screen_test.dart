@@ -39,7 +39,7 @@ void main() {
       (tester) async {
     await _pumpScreen(tester, const Locale('en'));
 
-    expect(find.text('Last updated: October 2, 2026'), findsOneWidget);
+    expect(find.text('Last updated: November 9, 2026'), findsOneWidget);
     expect(
       find.textContaining(AppConstants.developerEmail),
       findsOneWidget,
@@ -61,7 +61,7 @@ void main() {
   testWidgets('is localized in Italian', (tester) async {
     await _pumpScreen(tester, const Locale('it'));
 
-    expect(find.text('Ultimo aggiornamento: 2 ottobre 2026'), findsOneWidget);
+    expect(find.text('Ultimo aggiornamento: 9 novembre 2026'), findsOneWidget);
     expect(find.text('1. Titolare del trattamento'), findsOneWidget);
   });
 }

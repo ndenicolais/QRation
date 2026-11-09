@@ -77,7 +77,6 @@ Versions are listed only in [Dependencies](#11-dependencies).
 | State management and routing | [get](https://pub.dev/packages/get) (GetX) |
 | Database | [cloud_firestore](https://pub.dev/packages/cloud_firestore) |
 | Authentication | [firebase_auth](https://pub.dev/packages/firebase_auth), [google_sign_in](https://pub.dev/packages/google_sign_in) |
-| Error reporting | [firebase_crashlytics](https://pub.dev/packages/firebase_crashlytics) |
 | Local persistence | [shared_preferences](https://pub.dev/packages/shared_preferences), [path_provider](https://pub.dev/packages/path_provider) |
 | Scanning | [mobile_scanner](https://pub.dev/packages/mobile_scanner), [image_picker](https://pub.dev/packages/image_picker) |
 | QR generation | [pretty_qr_code](https://pub.dev/packages/pretty_qr_code), [flutter_colorpicker](https://pub.dev/packages/flutter_colorpicker) |
@@ -107,7 +106,7 @@ qration/
 │   └── sounds/                     # Scanner beep
 ├── images/                         # README banner, screenshots, store icons
 ├── lib/
-│   ├── main.dart                   # Entry point: Firebase, Crashlytics, font licenses, AppVersion, AppBinding, saved locale
+│   ├── main.dart                   # Entry point: Firebase, font licenses, AppVersion, AppBinding, saved locale
 │   ├── app.dart                    # QrationApp: GetMaterialApp with themes, routes and localization
 │   ├── core/
 │   │   ├── bindings/               # AppBinding (permanent dependencies)
@@ -787,7 +786,6 @@ dependencies:
   firebase_core: ^4.15.0               # Firebase core
   firebase_auth: ^6.7.0                # Authentication
   cloud_firestore: ^6.10.0             # Cloud database
-  firebase_crashlytics: ^5.4.0         # Crash reporting (disabled on web)
   google_sign_in: ^7.2.0               # Google sign-in
   mobile_scanner: ^7.4.0               # Camera and image scanning
   pretty_qr_code: ^3.6.0               # QR rendering
@@ -829,9 +827,9 @@ dev_dependencies:
 ```
 
 **Integration notes:**
-- **FlutterFire:** `firebase_core`, `firebase_auth`, `cloud_firestore` and `firebase_crashlytics` must be upgraded together (same FlutterFire release, Firebase Android BoM 34.x), together with `fake_cloud_firestore`. The next major (`firebase_core` 5, `firebase_auth` 7, `cloud_firestore` 7, `firebase_crashlytics` 6, Firebase Android BoM 35) waits for a `fake_cloud_firestore` release that implements `cloud_firestore_platform_interface` 8.1.0 (`FieldValue.minimum`/`maximum`): 4.4.0 does not compile against it. `android/app/build.gradle` declares no native Firebase or Google dependency: the BoM, `firebase-auth` and `play-services-auth` come from the plugins, and pinning them by hand would compete with the plugins' versions.
+- **FlutterFire:** `firebase_core`, `firebase_auth` and `cloud_firestore` must be upgraded together (same FlutterFire release, Firebase Android BoM 34.x), together with `fake_cloud_firestore`. The next major (`firebase_core` 5, `firebase_auth` 7, `cloud_firestore` 7, Firebase Android BoM 35) waits for a `fake_cloud_firestore` release that implements `cloud_firestore_platform_interface` 8.1.0 (`FieldValue.minimum`/`maximum`): 4.4.0 does not compile against it. `android/app/build.gradle` declares no native Firebase or Google dependency: the BoM, `firebase-auth` and `play-services-auth` come from the plugins, and pinning them by hand would compete with the plugins' versions.
 - **Google Sign-In 7:** on Android the plugin uses Credential Manager and needs the *web* OAuth client ID, read from `google-services.json` (`oauth_client` with `client_type: 3`) by the `com.google.gms.google-services` Gradle plugin, so `initialize()` receives no `serverClientId`. If sign-in fails with "serverClientId must be provided", check that the web client exists in the Firebase console and download `google-services.json` again. Test it on a real device, with the SHA-1 of the debug and release signing keys registered in Firebase.
-- **Crashlytics:** initialized in `main()` only when `!kIsWeb`, for unhandled Flutter and Dart errors.
+- **No crash reporting:** the app includes no Crashlytics or analytics SDK, so the app contacts only the services listed in the privacy policy (Firebase Auth, Firestore, Google sign-in, OpenStreetMap tiles). Adding one requires consent or a stated legal basis in the privacy policy first.
 
 **Tests** — `flutter test` (structure mirrors `lib/`):
 - **Pure logic** (`test/core/utils`, `test/features/codes/models`, `test/core/constants`): content parsing per type, validators, ISBN formatting, code type conversion and body, social templates, QR decoration, `RescanGuard`, changelog structure, `HistoryController.filterCodes`.
@@ -890,7 +888,7 @@ flutter build appbundle --release
 
 The release APK is written to `build/app/outputs/flutter-apk/app-release.apk` (39.5 MB for 2.0.0). Dart code is obfuscated: the debug symbols go to `symbols/v<version>/` (git-ignored; `deploy_android.ps1` reads the version from `pubspec.yaml`) and must be kept locally for each release to deobfuscate stack traces (`flutter symbolize -i <trace> -d symbols/v<version>/app.android-arm64.symbols`). Icon font tree-shaking stays on: every `IconData` in the app is `const`, so unused glyphs of MingCute, Line Awesome, Material Icons and `QrationIcons` are dropped.
 
-**Android toolchain:** Android Gradle Plugin 9.1.1 and Kotlin 2.3.20 (`android/settings.gradle`), Gradle 9.3.1 (`android/gradle/wrapper/gradle-wrapper.properties`), Java 17 (`compileOptions` and `kotlin { compilerOptions { jvmTarget } }`), `compileSdk` 37 (required by `permission_handler_android`; runtime behavior follows `targetSdk = flutter.targetSdkVersion`), NDK `28.2.13676358`. Gradle plugins applied in `android/app/build.gradle`: `com.google.gms.google-services` 4.5.0 and `com.google.firebase.crashlytics` 3.0.8. `android.builtInKotlin=false` and `android.newDsl=false` in `gradle.properties` keep the AGP 8 behavior, as Flutter 3.44 requires: the app and some plugins (`firebase_*`, `image_gallery_saver_plus`) still apply the Kotlin Gradle Plugin, which Flutter reports as a build warning. `file_picker` must stay on 13+: its Android implementation applies KGP when `builtInKotlin=false`, while 11.x assumes built-in Kotlin under AGP 9 and its plugin class is not compiled.
+**Android toolchain:** Android Gradle Plugin 9.1.1 and Kotlin 2.3.20 (`android/settings.gradle`), Gradle 9.3.1 (`android/gradle/wrapper/gradle-wrapper.properties`), Java 17 (`compileOptions` and `kotlin { compilerOptions { jvmTarget } }`), `compileSdk` 37 (required by `permission_handler_android`; runtime behavior follows `targetSdk = flutter.targetSdkVersion`), NDK `28.2.13676358`. Gradle plugin applied in `android/app/build.gradle`: `com.google.gms.google-services` 4.5.0. `android.builtInKotlin=false` and `android.newDsl=false` in `gradle.properties` keep the AGP 8 behavior, as Flutter 3.44 requires: the app and some plugins (`firebase_*`, `image_gallery_saver_plus`) still apply the Kotlin Gradle Plugin, which Flutter reports as a build warning. `file_picker` must stay on 13+: its Android implementation applies KGP when `builtInKotlin=false`, while 11.x assumes built-in Kotlin under AGP 9 and its plugin class is not compiled.
 
 **Firebase configuration:** put the production `google-services.json` in `android/app/`. Rules are published from the console (see [Security rules](#security-rules)); publish them together with the build that matches them.
 

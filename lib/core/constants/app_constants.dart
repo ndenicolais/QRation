@@ -19,7 +19,7 @@ class AppConstants {
 
   /// Date shown as "last updated" in the privacy policy (in-app and
   /// PRIVACY.md must stay in sync).
-  static final DateTime privacyPolicyUpdatedAt = DateTime(2026, 10, 2);
+  static final DateTime privacyPolicyUpdatedAt = DateTime(2026, 11, 9);
 
   // URI
   static final Uri uriMail = Uri(
