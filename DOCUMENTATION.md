@@ -15,6 +15,7 @@
    - [Standard barcode types](#standard-barcode-types)
    - [UserModel](#usermodel)
    - [Local preferences](#local-preferences)
+   - [Data inventory](#data-inventory)
    - [Security rules](#security-rules)
 5. [Screens and features](#5-screens-and-features)
    - [5.1 Splash](#51-splash)
@@ -124,7 +125,7 @@ qration/
 │   │   ├── favorites/              # controllers, screens
 │   │   ├── history/                # controllers, screens, widgets (filter sheet)
 │   │   ├── home/                   # bindings, screens (bottom navigation shell)
-│   │   ├── onboarding/             # models, screens
+│   │   ├── onboarding/             # models, screens, services (OnboardingStore)
 │   │   ├── settings/               # bindings, controllers, screens (settings, database, info, privacy, support), services, widgets
 │   │   ├── splash/                 # screens
 │   │   ├── user/                   # models (UserModel), screens (profile), widgets (account info card)
@@ -223,7 +224,7 @@ Keys stored in `SharedPreferences`.
 
 | Key | Type | Default | Owner | Description |
 |---|---|---|---|---|
-| `seen_onboarding` | `bool` | `false` | Splash, Onboarding | Onboarding already shown |
+| `seen_onboarding` | `bool` | `false` | `OnboardingStore` | Onboarding already shown |
 | `theme_mode` | `String` | `system` | `ThemeController` | `system`, `light` or `dark`. A legacy `theme_preference` bool is migrated (`true` → `dark`, `false` → `light`) and removed |
 | `accent_preset_index` | `int` | `0` | `ThemeController` | Index in `AccentPresets` |
 | `language_code` | `String` | none (system) | `QrationApp.languageKey` | `en` or `it` |
@@ -234,6 +235,21 @@ Keys stored in `SharedPreferences`.
 | `changelog_last_seen_version` | `String` | none | `ChangelogService` | Last version whose "What's new" dialog was shown |
 | `backup_last_export_<uid>` | `int` | none | `BackupHistory` | Epoch milliseconds of the last successful JSON export |
 | `backup_last_import_<uid>` | `int` | none | `BackupHistory` | Epoch milliseconds of the last successful JSON import |
+### Data inventory
+
+Record of processing (GDPR art. 30) and the source for the data section of `PRIVACY.md`. Every new field, collection, preference or network destination goes here, in the [security rules](#security-rules), in account deletion and in the policy in the same task.
+
+| Data | Where | Purpose | Retention |
+|---|---|---|---|
+| Email, name, registration date; Google name, email and photo URL (Google sign-in) | Firebase Auth, Firestore `users/{uid}` | Account and profile | Until the account is deleted (Profile → Delete account) |
+| Password | Firebase Auth only | Email sign-in | Never read or stored by the app |
+| Codes: content (may hold contacts, locations, events, Wi-Fi passwords), type, date, source, favorite, notes, style, social network, logo path | Firestore `users/{uid}/codes`, plus the Firestore offline cache on the device | Library, history, favorites, export | Until the code or the account is deleted |
+| Code logos (image files) | App documents folder `logos/` on the device | Center logo of a created QR | Until the app is uninstalled; never uploaded |
+| Preferences, session, release notes seen, backup dates | `SharedPreferences` (see [Local preferences](#local-preferences)) | App behavior | Until sign-out (session) or uninstall |
+| Exported files (PDF, Excel, CSV, JSON backup) | Public Downloads folder, or wherever the user shares them | Export and backup on request | Under the user's control |
+| Device IP address | OpenStreetMap tile servers | Map tiles when picking a location | Not stored by the app |
+
+Not collected: analytics, crash reports, advertising identifiers, location (the Wi-Fi plugin declares the location permission, but the app never reads it). Firebase Auth and Firestore may process data outside the EU under Google's terms.
 
 ### Security rules
 
@@ -276,7 +292,13 @@ Shows the animated logo and routes the user to the right screen.
 
 **Path:** `lib/features/onboarding/`
 
-Shown once, on first launch. Swipeable pages present the main features with a `SmoothPageIndicator`, which screen readers announce as "Page X of Y". At the end it sets `seen_onboarding` and opens Welcome.
+Shown once, on first launch, and replayable from Info. Swipeable pages present the main features with a `SmoothPageIndicator`, which screen readers announce as "Page X of Y".
+
+**Features:**
+- **First launch** (`/onboarding`): the route passes `onFinish`, which marks the flag through `OnboardingStore` (`services/onboarding_store.dart`, `load()`, `seen`, `markSeen()`) and opens Welcome. Back is disabled.
+- **Replay** (`/onboarding-replay`, from Info → Introduction): no `onFinish`, so "Skip" and "Get started" only close the route and the flag is left untouched; back works.
+- The screen has no storage logic: it only calls `onFinish` or `Get.back()`.
+- With "Remove animations" on (`MediaQuery.disableAnimationsOf`), the "Next" button uses `jumpToPage` instead of the sliding `nextPage`.
 
 ### 5.3 Welcome
 
@@ -466,7 +488,7 @@ Global configuration in four groups. Building blocks are in `lib/features/settin
 - Header with logo, name, tagline and a pill with `AppVersion.current`. The Settings "Info" row shows the same version as subtitle.
 - "What is QRation" card with the description and the origin of the name.
 - Features grid: 2×2 cards (Scan, Create, Organize, Export), each row in `IntrinsicHeight` so both cards share the height.
-- Useful links: source code, website, contact (`AppConstants.uriMail`, `mailto` with subject "QRation"), Privacy Policy (internal route), open source licenses (`showLicensePage` with logo and version). External links use `mgc_external_link_line` as trailing icon and open with `LaunchMode.externalApplication`; if `launchUrl` returns `false` or throws, an `info_screen_link_error` toast is shown. `AndroidManifest.xml` declares `<queries>` for `https` (`VIEW`) and `mailto` (`SENDTO`), required by `url_launcher` since Android 11.
+- Useful links: source code, website, contact (`AppConstants.uriMail`, `mailto` with subject "QRation"), Privacy Policy (internal route), Introduction (`/onboarding-replay`), open source licenses (`showLicensePage` with logo and version). External links use `mgc_external_link_line` as trailing icon and open with `LaunchMode.externalApplication`; if `launchUrl` returns `false` or throws, an `info_screen_link_error` toast is shown. `AndroidManifest.xml` declares `<queries>` for `https` (`VIEW`) and `mailto` (`SENDTO`), required by `url_launcher` since Android 11.
 - Footer `info_screen_made_by` with `AppConstants.developerName`.
 
 **Privacy Policy** (`privacy_policy_screen.dart`, reached from Info and, before signing in, from the notice on Login and Signup): native, localized policy. Shows the update date (`AppConstants.privacyPolicyUpdatedAt`, formatted with `DateFormat.yMMMMd` in the current language), the intro, 10 sections in `SectionCard`s (ARB keys `policy_section_*_title`/`_text`; the controller section fills `{name}`/`{email}` from `AppConstants.developerName`/`developerEmail`) and an "Online version" link to `AppConstants.uriPrivacyPolicy`. The same text is in `PRIVACY.md`: `PRIVACY.md`, the ARB keys, `privacyPolicyUpdatedAt` and the online page change together. Any new service, permission or data flow (analytics, ads, network plugins) requires a policy update before the release.
@@ -724,7 +746,7 @@ Splash
                          └── Settings
                                ├── Profile
                                ├── Database
-                               ├── Info → Privacy Policy
+                               ├── Info → Privacy Policy / Introduction
                                └── Support
 ```
 
@@ -732,6 +754,7 @@ Splash
 |---|---|---|
 | `/` (`splash`) | `SplashScreen` | Startup redirect |
 | `/onboarding` | `OnboardingScreen` | First-launch introduction |
+| `/onboarding-replay` | `OnboardingScreen` | Introduction replayed from Info |
 | `/welcome` | `WelcomeScreen` | Signed-out entry |
 | `/login` | `LoginScreen` | Email and Google login |
 | `/signup` | `SignupScreen` | Registration |
@@ -833,8 +856,8 @@ dev_dependencies:
 
 **Tests** — `flutter test` (structure mirrors `lib/`):
 - **Pure logic** (`test/core/utils`, `test/features/codes/models`, `test/core/constants`): content parsing per type, validators, ISBN formatting, code type conversion and body, social templates, QR decoration, `RescanGuard`, changelog structure, `HistoryController.filterCodes`.
-- **With mocks** (`mocktail`, `fake_cloud_firestore`, `FakeFirebaseAuth`): `AuthController`, `SessionStore`, `CodesService`, `ScannerController`, `CodeDetailsController`, `CodeCreateSocialController`, `SyncStatusMixin`, `HistoryController`, `FavoritesController`, `DatabaseController` (statistics, exports, backup history), `ThemeController`, `ScannerPreferencesController`, `ChangelogService`, `BackupHistory`, and the bindings (`test/features/bindings_test.dart`, including a missing route argument).
-- **Widget and layout:** `CodeListTile`, `AppEmptyState`, `AppLogo`, `SectionCard`, `SyncStatusBanner`, `AppChangelogDialog`, `GenerateButton`, `ExportImportSection`, loading overlays, and the History, Favorites, Settings, Info (content, narrow layout, max width, licenses page) and Privacy Policy screens (sections and date in IT/EN). `test/features/export/pdf_report_test.dart` builds the PDF layout.
+- **With mocks** (`mocktail`, `fake_cloud_firestore`, `FakeFirebaseAuth`): `AuthController`, `SessionStore`, `CodesService`, `ScannerController`, `CodeDetailsController`, `CodeCreateSocialController`, `SyncStatusMixin`, `HistoryController`, `FavoritesController`, `DatabaseController` (statistics, exports, backup history), `ThemeController`, `ScannerPreferencesController`, `ChangelogService`, `BackupHistory`, `OnboardingStore`, and the bindings (`test/features/bindings_test.dart`, including a missing route argument).
+- **Widget and layout:** `CodeListTile`, `AppEmptyState`, `AppLogo`, `SectionCard`, `SyncStatusBanner`, `AppChangelogDialog`, `GenerateButton`, `ExportImportSection`, loading overlays, and the History, Favorites, Settings, Info (content, narrow layout, max width, licenses page), Onboarding (first launch vs replay, "Next" with animations removed) and Privacy Policy screens (sections and date in IT/EN). `test/features/export/pdf_report_test.dart` builds the PDF layout.
 - **Accessibility** (`test/accessibility/`): `a11y_harness.dart` registers fake dependencies and the screen list `a11yScreens`. `a11y_guidelines_test.dart` checks `androidTapTargetGuideline`, `labeledTapTargetGuideline` and `textContrastGuideline` in light and dark themes, with the test font, because the contrast check reads colors from a screenshot and a real font's anti-aliased edges underestimate contrast. `text_scale_test.dart` loads the real Montserrat and checks for overflows at 1.5 and 2.0, reporting the widget's file and line. Scanner (camera), Home and Profile (signed-in user) are excluded. Every new screen that can be built without camera or user goes into `a11yScreens`.
 - **Multi-layer** (`test/integration/`): real controller + mocked repository + real widgets. **End-to-end** (`integration_test/`): on a device or emulator, `flutter test integration_test`.
 - Shared helpers in `test/support/` (e.g. `pumpLocalizedWidget`; `FakeFirebaseAuth` and `FakeUser`, a stateful in-memory Firebase Auth covering the calls the app makes; `FakeUser` takes its sign-in providers and an optional re-authentication error).
@@ -903,7 +926,7 @@ keyPassword=<key password>
 
 `android/app/build.gradle` reads it in `signingConfigs.release`. Without the file the release build is signed with the debug key and Gradle prints a warning. Keep a backup of the keystore and its passwords: a lost key means users must uninstall to install an update signed with a new one. Register the SHA-1 and SHA-256 fingerprints of the release key in the Firebase console (required for Google sign-in) and in the Play Console.
 
-**Android developer verification:** the package `com.ndn21.qration` and the release key are registered in Play Console (Android developer verification) for distribution outside Google Play. Ownership of the key is proven by `android/app/src/main/assets/adi-registration.properties`, which holds the developer account snippet (not a secret, shared by every app of the account). Keep it in the repo and sign every release with the same key, or the registration no longer matches.
+**Android developer verification:** the package `com.ndn21.qration` and the release key are registered in Play Console (Android developer verification) for distribution outside Google Play. Ownership of the key was proven by `android/app/src/main/assets/adi-registration.properties`, which holds the developer account snippet (not a secret, shared by every app of the account). The file is git-ignored and kept locally: it is needed only for the Play Console ownership check. Sign every release with the same key, or the registration no longer matches.
 
 **Notes:**
 - Do not commit `android/key.properties`, the keystore, `android/local.properties` (local SDK paths) or `build/`.
