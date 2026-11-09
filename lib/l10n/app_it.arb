@@ -1,12 +1,16 @@
 {
   "@@locale": "it",
 
-  "onboarding_first_title": "Crea",
-  "onboarding_first_description": "Genera rapidamente un codice QR personalizzato per qualsiasi link o informazione. Basta inserire i dati desiderati e creare il tuo codice QR in pochi secondi.",
-  "onboarding_second_title": "Scansiona",
-  "onboarding_second_description": "Scansiona facilmente qualsiasi codice QR con la fotocamera del tuo dispositivo. Accedi a link, informazioni e contenuti in modo rapido e sicuro senza doverli digitare.",
-  "onboarding_third_title": "Salva",
-  "onboarding_third_description": "Salva i tuoi codici QR preferiti per un accesso futuro. Crea un account per organizzare e conservare i tuoi codici in modo sicuro e utilizzarli ogni volta che ne hai bisogno.",
+  "onboarding_welcome_title": "Benvenuto in QRation",
+  "onboarding_welcome_description": "Scansiona, crea e conserva i tuoi codici QR e codici a barre, tutto in un'unica app.",
+  "onboarding_scan_title": "Scansiona",
+  "onboarding_scan_description": "Inquadra un codice con la fotocamera o sceglilo da un'immagine. Con un tocco apri il link, ti connetti al Wi-Fi, salvi il contatto o aggiungi l'evento al calendario.",
+  "onboarding_create_title": "Crea",
+  "onboarding_create_description": "Genera codici per 12 tipi di contenuto e 10 social. Scegli colori e forme e aggiungi un logo al centro.",
+  "onboarding_organize_title": "Organizza",
+  "onboarding_organize_description": "Ritrovi tutto in Cronologia e Preferiti, con le tue note. I codici sono legati al tuo account e restano disponibili anche offline.",
+  "onboarding_export_title": "Esporta e fai il backup",
+  "onboarding_export_description": "Esporta la raccolta in PDF, Excel o CSV e salva un backup da ripristinare quando vuoi.",
   "onboarding_skip": "Salta",
   "onboarding_next": "Avanti",
   "password_show": "Mostra password",
@@ -486,5 +490,6 @@
   "changelog_v2_0_0_bullet_19": "Chi ha già effettuato l'accesso non rivede più l'introduzione all'avvio.",
   "changelog_v2_0_0_bullet_20": "Per eliminare l'account ora devi prima confermare la tua identità, così l'eliminazione non può interrompersi a metà lasciando un account vuoto.",
   "changelog_v2_0_0_bullet_21": "L'app non invia più segnalazioni automatiche degli errori: i tuoi dati servono solo per l'accesso e la sincronizzazione dei codici.",
-  "changelog_v2_0_0_bullet_22": "Puoi rivedere l'introduzione in qualsiasi momento da Info."
+  "changelog_v2_0_0_bullet_22": "Puoi rivedere l'introduzione in qualsiasi momento da Info.",
+  "changelog_v2_0_0_bullet_23": "Nuova introduzione in cinque pagine che mostra cosa puoi fare con QRation, con testi più leggibili su ogni pagina."
 }

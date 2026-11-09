@@ -85,6 +85,27 @@ void main() {
     expect(_page(tester), 1);
   });
 
+  testWidgets('every page has readable text and the last one finishes',
+      (tester) async {
+    var finished = 0;
+    await _pump(tester, onFinish: () async => finished++);
+
+    const pages = 5;
+    for (var i = 0; i < pages; i++) {
+      expect(_page(tester), i);
+      await expectLater(tester, meetsGuideline(textContrastGuideline));
+      if (i < pages - 1) {
+        await tester.tap(find.byTooltip('Next'));
+        await tester.pumpAndSettle();
+      }
+    }
+
+    expect(find.byTooltip('Next'), findsNothing);
+    await tester.tap(find.text('Get started'));
+    await tester.pumpAndSettle();
+    expect(finished, 1);
+  });
+
   testWidgets('with animations removed the page changes in one frame',
       (tester) async {
     await _pump(tester, disableAnimations: true);

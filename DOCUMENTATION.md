@@ -292,7 +292,17 @@ Shows the animated logo and routes the user to the right screen.
 
 **Path:** `lib/features/onboarding/`
 
-Shown once, on first launch, and replayable from Info. Swipeable pages present the main features with a `SmoothPageIndicator`, which screen readers announce as "Page X of Y".
+Shown once, on first launch, and replayable from Info. Five swipeable pages present the main features with a `SmoothPageIndicator`, which screen readers announce as "Page X of Y".
+
+| # | Page | Background | Icon |
+|---|---|---|---|
+| 1 | Welcome (`onboarding_welcome_*`) | `surfaceLight` | `AppLogo` in `qrGold` (`OnboardingInfo.icon` null) |
+| 2 | Scan (`onboarding_scan_*`) | `qrBlue` | `CustomIcons.onboardingScan` |
+| 3 | Create (`onboarding_create_*`) | `qrGold` | `CustomIcons.onboardingCreate` |
+| 4 | Organize (`onboarding_organize_*`) | `surfaceLight` | `CustomIcons.onboardingSave` |
+| 5 | Export and back up (`onboarding_export_*`) | `qrBlue` | `mgc_file_export_fill` |
+
+Text on the gold page is `qrBlueDark`: white on `qrGold` is about 2.2:1, below the 4.5:1 required for body text. Each page is a `SingleChildScrollView` with bottom padding for the buttons drawn over it, so long texts and a 200% font scale do not overflow. The texts mention only features that exist on Android.
 
 **Features:**
 - **First launch** (`/onboarding`): the route passes `onFinish`, which marks the flag through `OnboardingStore` (`services/onboarding_store.dart`, `load()`, `seen`, `markSeen()`) and opens Welcome. Back is disabled.
@@ -857,7 +867,7 @@ dev_dependencies:
 **Tests** — `flutter test` (structure mirrors `lib/`):
 - **Pure logic** (`test/core/utils`, `test/features/codes/models`, `test/core/constants`): content parsing per type, validators, ISBN formatting, code type conversion and body, social templates, QR decoration, `RescanGuard`, changelog structure, `HistoryController.filterCodes`.
 - **With mocks** (`mocktail`, `fake_cloud_firestore`, `FakeFirebaseAuth`): `AuthController`, `SessionStore`, `CodesService`, `ScannerController`, `CodeDetailsController`, `CodeCreateSocialController`, `SyncStatusMixin`, `HistoryController`, `FavoritesController`, `DatabaseController` (statistics, exports, backup history), `ThemeController`, `ScannerPreferencesController`, `ChangelogService`, `BackupHistory`, `OnboardingStore`, and the bindings (`test/features/bindings_test.dart`, including a missing route argument).
-- **Widget and layout:** `CodeListTile`, `AppEmptyState`, `AppLogo`, `SectionCard`, `SyncStatusBanner`, `AppChangelogDialog`, `GenerateButton`, `ExportImportSection`, loading overlays, and the History, Favorites, Settings, Info (content, narrow layout, max width, licenses page), Onboarding (first launch vs replay, "Next" with animations removed) and Privacy Policy screens (sections and date in IT/EN). `test/features/export/pdf_report_test.dart` builds the PDF layout.
+- **Widget and layout:** `CodeListTile`, `AppEmptyState`, `AppLogo`, `SectionCard`, `SyncStatusBanner`, `AppChangelogDialog`, `GenerateButton`, `ExportImportSection`, loading overlays, and the History, Favorites, Settings, Info (content, narrow layout, max width, licenses page), Onboarding (first launch vs replay, text contrast on every page, "Next" with animations removed) and Privacy Policy screens (sections and date in IT/EN). `test/features/export/pdf_report_test.dart` builds the PDF layout.
 - **Accessibility** (`test/accessibility/`): `a11y_harness.dart` registers fake dependencies and the screen list `a11yScreens`. `a11y_guidelines_test.dart` checks `androidTapTargetGuideline`, `labeledTapTargetGuideline` and `textContrastGuideline` in light and dark themes, with the test font, because the contrast check reads colors from a screenshot and a real font's anti-aliased edges underestimate contrast. `text_scale_test.dart` loads the real Montserrat and checks for overflows at 1.5 and 2.0, reporting the widget's file and line. Scanner (camera), Home and Profile (signed-in user) are excluded. Every new screen that can be built without camera or user goes into `a11yScreens`.
 - **Multi-layer** (`test/integration/`): real controller + mocked repository + real widgets. **End-to-end** (`integration_test/`): on a device or emulator, `flutter test integration_test`.
 - Shared helpers in `test/support/` (e.g. `pumpLocalizedWidget`; `FakeFirebaseAuth` and `FakeUser`, a stateful in-memory Firebase Auth covering the calls the app makes; `FakeUser` takes its sign-in providers and an optional re-authentication error).

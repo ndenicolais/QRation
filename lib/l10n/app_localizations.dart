@@ -98,41 +98,65 @@ abstract class AppLocalizations {
     Locale('it')
   ];
 
-  /// No description provided for @onboarding_first_title.
+  /// No description provided for @onboarding_welcome_title.
   ///
   /// In en, this message translates to:
-  /// **'Create'**
-  String get onboarding_first_title;
+  /// **'Welcome to QRation'**
+  String get onboarding_welcome_title;
 
-  /// No description provided for @onboarding_first_description.
+  /// No description provided for @onboarding_welcome_description.
   ///
   /// In en, this message translates to:
-  /// **'Quickly generate a customized QR code for any link or information. Just enter the desired data and create your QR code in seconds.'**
-  String get onboarding_first_description;
+  /// **'Scan, create and keep your QR codes and barcodes, all in one app.'**
+  String get onboarding_welcome_description;
 
-  /// No description provided for @onboarding_second_title.
+  /// No description provided for @onboarding_scan_title.
   ///
   /// In en, this message translates to:
   /// **'Scan'**
-  String get onboarding_second_title;
+  String get onboarding_scan_title;
 
-  /// No description provided for @onboarding_second_description.
+  /// No description provided for @onboarding_scan_description.
   ///
   /// In en, this message translates to:
-  /// **'Easily scan any QR code with your device\'s camera. Access links, information, and content quickly and securely without having to type them out.'**
-  String get onboarding_second_description;
+  /// **'Point the camera at a code or pick it from an image. With one tap you open the link, join the Wi-Fi network, save the contact or add the event to your calendar.'**
+  String get onboarding_scan_description;
 
-  /// No description provided for @onboarding_third_title.
+  /// No description provided for @onboarding_create_title.
   ///
   /// In en, this message translates to:
-  /// **'Save'**
-  String get onboarding_third_title;
+  /// **'Create'**
+  String get onboarding_create_title;
 
-  /// No description provided for @onboarding_third_description.
+  /// No description provided for @onboarding_create_description.
   ///
   /// In en, this message translates to:
-  /// **'Save your favorite QR codes for future access. Create an account to organize and store your codes securely and use them whenever you need.'**
-  String get onboarding_third_description;
+  /// **'Generate codes for 12 content types and 10 social networks. Choose colors and shapes and add a logo in the center.'**
+  String get onboarding_create_description;
+
+  /// No description provided for @onboarding_organize_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Organize'**
+  String get onboarding_organize_title;
+
+  /// No description provided for @onboarding_organize_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Find everything in History and Favorites, with your notes. Your codes are tied to your account and stay available offline too.'**
+  String get onboarding_organize_description;
+
+  /// No description provided for @onboarding_export_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Export and back up'**
+  String get onboarding_export_title;
+
+  /// No description provided for @onboarding_export_description.
+  ///
+  /// In en, this message translates to:
+  /// **'Export your collection to PDF, Excel or CSV and save a backup to restore whenever you want.'**
+  String get onboarding_export_description;
 
   /// No description provided for @onboarding_skip.
   ///
@@ -2803,6 +2827,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You can replay the introduction at any time from Info.'**
   String get changelog_v2_0_0_bullet_22;
+
+  /// No description provided for @changelog_v2_0_0_bullet_23.
+  ///
+  /// In en, this message translates to:
+  /// **'A new five-page introduction shows what you can do with QRation, with text that is easier to read on every page.'**
+  String get changelog_v2_0_0_bullet_23;
 }
 
 class _AppLocalizationsDelegate

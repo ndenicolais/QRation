@@ -1,12 +1,16 @@
 {
   "@@locale": "en",
 
-  "onboarding_first_title": "Create",
-  "onboarding_first_description": "Quickly generate a customized QR code for any link or information. Just enter the desired data and create your QR code in seconds.",
-  "onboarding_second_title": "Scan",
-  "onboarding_second_description": "Easily scan any QR code with your device's camera. Access links, information, and content quickly and securely without having to type them out.",
-  "onboarding_third_title": "Save",
-  "onboarding_third_description": "Save your favorite QR codes for future access. Create an account to organize and store your codes securely and use them whenever you need.",
+  "onboarding_welcome_title": "Welcome to QRation",
+  "onboarding_welcome_description": "Scan, create and keep your QR codes and barcodes, all in one app.",
+  "onboarding_scan_title": "Scan",
+  "onboarding_scan_description": "Point the camera at a code or pick it from an image. With one tap you open the link, join the Wi-Fi network, save the contact or add the event to your calendar.",
+  "onboarding_create_title": "Create",
+  "onboarding_create_description": "Generate codes for 12 content types and 10 social networks. Choose colors and shapes and add a logo in the center.",
+  "onboarding_organize_title": "Organize",
+  "onboarding_organize_description": "Find everything in History and Favorites, with your notes. Your codes are tied to your account and stay available offline too.",
+  "onboarding_export_title": "Export and back up",
+  "onboarding_export_description": "Export your collection to PDF, Excel or CSV and save a backup to restore whenever you want.",
   "onboarding_skip": "Skip",
   "onboarding_next": "Next",
   "password_show": "Show password",
@@ -521,5 +525,6 @@
   "changelog_v2_0_0_bullet_19": "Signed-in users no longer see the introduction again at startup.",
   "changelog_v2_0_0_bullet_20": "Deleting your account now asks you to confirm it's you first, so the deletion can't stop halfway and leave an empty account behind.",
   "changelog_v2_0_0_bullet_21": "The app no longer sends crash reports: your data is used only to sign you in and sync your codes.",
-  "changelog_v2_0_0_bullet_22": "You can replay the introduction at any time from Info."
+  "changelog_v2_0_0_bullet_22": "You can replay the introduction at any time from Info.",
+  "changelog_v2_0_0_bullet_23": "A new five-page introduction shows what you can do with QRation, with text that is easier to read on every page."
 }

@@ -9,25 +9,39 @@ class AppLocalizationsIt extends AppLocalizations {
   AppLocalizationsIt([String locale = 'it']) : super(locale);
 
   @override
-  String get onboarding_first_title => 'Crea';
+  String get onboarding_welcome_title => 'Benvenuto in QRation';
 
   @override
-  String get onboarding_first_description =>
-      'Genera rapidamente un codice QR personalizzato per qualsiasi link o informazione. Basta inserire i dati desiderati e creare il tuo codice QR in pochi secondi.';
+  String get onboarding_welcome_description =>
+      'Scansiona, crea e conserva i tuoi codici QR e codici a barre, tutto in un\'unica app.';
 
   @override
-  String get onboarding_second_title => 'Scansiona';
+  String get onboarding_scan_title => 'Scansiona';
 
   @override
-  String get onboarding_second_description =>
-      'Scansiona facilmente qualsiasi codice QR con la fotocamera del tuo dispositivo. Accedi a link, informazioni e contenuti in modo rapido e sicuro senza doverli digitare.';
+  String get onboarding_scan_description =>
+      'Inquadra un codice con la fotocamera o sceglilo da un\'immagine. Con un tocco apri il link, ti connetti al Wi-Fi, salvi il contatto o aggiungi l\'evento al calendario.';
 
   @override
-  String get onboarding_third_title => 'Salva';
+  String get onboarding_create_title => 'Crea';
 
   @override
-  String get onboarding_third_description =>
-      'Salva i tuoi codici QR preferiti per un accesso futuro. Crea un account per organizzare e conservare i tuoi codici in modo sicuro e utilizzarli ogni volta che ne hai bisogno.';
+  String get onboarding_create_description =>
+      'Genera codici per 12 tipi di contenuto e 10 social. Scegli colori e forme e aggiungi un logo al centro.';
+
+  @override
+  String get onboarding_organize_title => 'Organizza';
+
+  @override
+  String get onboarding_organize_description =>
+      'Ritrovi tutto in Cronologia e Preferiti, con le tue note. I codici sono legati al tuo account e restano disponibili anche offline.';
+
+  @override
+  String get onboarding_export_title => 'Esporta e fai il backup';
+
+  @override
+  String get onboarding_export_description =>
+      'Esporta la raccolta in PDF, Excel o CSV e salva un backup da ripristinare quando vuoi.';
 
   @override
   String get onboarding_skip => 'Salta';
@@ -1497,4 +1511,8 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get changelog_v2_0_0_bullet_22 =>
       'Puoi rivedere l\'introduzione in qualsiasi momento da Info.';
+
+  @override
+  String get changelog_v2_0_0_bullet_23 =>
+      'Nuova introduzione in cinque pagine che mostra cosa puoi fare con QRation, con testi più leggibili su ogni pagina.';
 }
