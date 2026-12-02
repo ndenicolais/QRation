@@ -544,11 +544,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get code_details_screen_result_contact => 'Contact added!';
 
   @override
-  String get code_details_screen_result_wifi => 'WiFi saved and connected!';
+  String get code_details_screen_result_wifi => 'Wi-Fi saved and connected!';
 
   @override
   String get code_details_screen_result_wifi_error =>
-      'Couldn\'t connect to the WiFi network';
+      'Couldn\'t connect to the Wi-Fi network';
 
   @override
   String get code_details_screen_result_product_amazon => 'Search on Amazon';
@@ -1364,7 +1364,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get code_type_text_location => 'Location';
 
   @override
-  String get code_type_text_wifi => 'WiFi';
+  String get code_type_text_wifi => 'Wi-Fi';
 
   @override
   String get code_type_text_event => 'Event';
@@ -1505,4 +1505,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get changelog_v2_0_0_bullet_24 =>
       'The Info screen opens the QRation project page and lets you share the app with a link.';
+
+  @override
+  String get changelog_v2_0_0_bullet_25 =>
+      'Bold text, in the app and in the PDF export, now uses the right weight of the font and is easier to read.';
 }

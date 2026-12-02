@@ -198,8 +198,8 @@
   "code_details_screen_action_button_share": "Share",
   "code_details_screen_result_copy": "Content copied to clipboard!",
   "code_details_screen_result_contact": "Contact added!",
-  "code_details_screen_result_wifi": "WiFi saved and connected!",
-  "code_details_screen_result_wifi_error": "Couldn't connect to the WiFi network",
+  "code_details_screen_result_wifi": "Wi-Fi saved and connected!",
+  "code_details_screen_result_wifi_error": "Couldn't connect to the Wi-Fi network",
   "code_details_screen_result_product_amazon": "Search on Amazon",
   "code_details_screen_result_product_ebay": "Search on Ebay",
   "code_details_screen_result_product_google": "Search on Google",
@@ -497,7 +497,7 @@
   "code_type_text_sms": "SMS",
   "code_type_text_contact": "Contact",
   "code_type_text_location": "Location",
-  "code_type_text_wifi": "WiFi",
+  "code_type_text_wifi": "Wi-Fi",
   "code_type_text_event": "Event",
   "code_type_text_product": "Product",
   "code_type_text_isbn": "ISBN",
@@ -536,5 +536,6 @@
   "changelog_v2_0_0_bullet_21": "The app no longer sends crash reports: your data is used only to sign you in and sync your codes.",
   "changelog_v2_0_0_bullet_22": "You can replay the introduction at any time from Info.",
   "changelog_v2_0_0_bullet_23": "A new five-page introduction shows what you can do with QRation, with text that is easier to read on every page.",
-  "changelog_v2_0_0_bullet_24": "The Info screen opens the QRation project page and lets you share the app with a link."
+  "changelog_v2_0_0_bullet_24": "The Info screen opens the QRation project page and lets you share the app with a link.",
+  "changelog_v2_0_0_bullet_25": "Bold text, in the app and in the PDF export, now uses the right weight of the font and is easier to read."
 }

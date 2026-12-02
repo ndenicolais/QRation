@@ -188,8 +188,8 @@
   "code_details_screen_action_button_share": "Condividi",
   "code_details_screen_result_copy": "Contenuto copiato negli appunti!",
   "code_details_screen_result_contact": "Contatto aggiunto!",
-  "code_details_screen_result_wifi": "WiFi salvato e connesso!",
-  "code_details_screen_result_wifi_error": "Impossibile connettersi alla rete WiFi",
+  "code_details_screen_result_wifi": "Wi-Fi salvato e connesso!",
+  "code_details_screen_result_wifi_error": "Impossibile connettersi alla rete Wi-Fi",
   "code_details_screen_result_product_amazon": "Cerca su Amazon",
   "code_details_screen_result_product_ebay": "Cerca su Ebay",
   "code_details_screen_result_product_google": "Cerca su Google",
@@ -455,7 +455,7 @@
   "code_type_text_sms": "SMS",
   "code_type_text_contact": "Contatto",
   "code_type_text_location": "Posizione",
-  "code_type_text_wifi": "WiFi",
+  "code_type_text_wifi": "Wi-Fi",
   "code_type_text_event": "Evento",
   "code_type_text_product": "Prodotto",
   "code_type_text_isbn": "ISBN",
@@ -494,5 +494,6 @@
   "changelog_v2_0_0_bullet_21": "L'app non invia più segnalazioni automatiche degli errori: i tuoi dati servono solo per l'accesso e la sincronizzazione dei codici.",
   "changelog_v2_0_0_bullet_22": "Puoi rivedere l'introduzione in qualsiasi momento da Info.",
   "changelog_v2_0_0_bullet_23": "Nuova introduzione in cinque pagine che mostra cosa puoi fare con QRation, con testi più leggibili su ogni pagina.",
-  "changelog_v2_0_0_bullet_24": "La schermata Info apre la pagina del progetto QRation e permette di condividere l'app con un link."
+  "changelog_v2_0_0_bullet_24": "La schermata Info apre la pagina del progetto QRation e permette di condividere l'app con un link.",
+  "changelog_v2_0_0_bullet_25": "Il testo in grassetto, nell'app e nel PDF esportato, ora usa il peso giusto del font ed è più leggibile."
 }

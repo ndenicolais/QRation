@@ -1115,13 +1115,13 @@ abstract class AppLocalizations {
   /// No description provided for @code_details_screen_result_wifi.
   ///
   /// In en, this message translates to:
-  /// **'WiFi saved and connected!'**
+  /// **'Wi-Fi saved and connected!'**
   String get code_details_screen_result_wifi;
 
   /// No description provided for @code_details_screen_result_wifi_error.
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t connect to the WiFi network'**
+  /// **'Couldn\'t connect to the Wi-Fi network'**
   String get code_details_screen_result_wifi_error;
 
   /// No description provided for @code_details_screen_result_product_amazon.
@@ -2621,7 +2621,7 @@ abstract class AppLocalizations {
   /// No description provided for @code_type_text_wifi.
   ///
   /// In en, this message translates to:
-  /// **'WiFi'**
+  /// **'Wi-Fi'**
   String get code_type_text_wifi;
 
   /// No description provided for @code_type_text_event.
@@ -2851,6 +2851,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The Info screen opens the QRation project page and lets you share the app with a link.'**
   String get changelog_v2_0_0_bullet_24;
+
+  /// No description provided for @changelog_v2_0_0_bullet_25.
+  ///
+  /// In en, this message translates to:
+  /// **'Bold text, in the app and in the PDF export, now uses the right weight of the font and is easier to read.'**
+  String get changelog_v2_0_0_bullet_25;
 }
 
 class _AppLocalizationsDelegate
