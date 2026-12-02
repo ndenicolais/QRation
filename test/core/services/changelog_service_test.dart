@@ -27,11 +27,19 @@ void main() {
         {if (version != null) ChangelogService.prefsLastSeenVersion: version},
       );
 
-  test('fresh install shows nothing but records the version', () async {
+  test('nothing recorded: only the current entry, version recorded', () async {
     givenLastSeen(null);
-    expect(await ChangelogService.pendingEntries('3.0.0', entries: entries),
-        isEmpty);
+    final result =
+        await ChangelogService.pendingEntries('3.0.0', entries: entries);
+    expect(result.map((e) => e.version), ['3.0.0']);
     expect(await lastSeen(), '3.0.0');
+  });
+
+  test('nothing recorded and no entry for the current version', () async {
+    givenLastSeen(null);
+    expect(await ChangelogService.pendingEntries('2.5.0', entries: entries),
+        isEmpty);
+    expect(await lastSeen(), '2.5.0');
   });
 
   test('shows only the entries newer than the last seen version', () async {
@@ -42,15 +50,36 @@ void main() {
     expect(await lastSeen(), '3.0.0');
   });
 
-  test('shows everything when the last seen version is unknown', () async {
-    givenLastSeen('0.9.0');
-    expect(await ChangelogService.pendingEntries('3.0.0', entries: entries),
-        hasLength(3));
+  test('last seen version without an entry does not show everything', () async {
+    givenLastSeen('2.5.0');
+    final result =
+        await ChangelogService.pendingEntries('3.0.0', entries: entries);
+    expect(result.map((e) => e.version), ['3.0.0']);
+  });
+
+  test('entries newer than the installed version are not shown', () async {
+    givenLastSeen('1.0.0');
+    final result =
+        await ChangelogService.pendingEntries('2.0.0', entries: entries);
+    expect(result.map((e) => e.version), ['2.0.0']);
   });
 
   test('shows nothing when the version was already seen', () async {
     givenLastSeen('3.0.0');
     expect(await ChangelogService.pendingEntries('3.0.0', entries: entries),
         isEmpty);
+  });
+
+  test('downgrade shows nothing and keeps the higher version', () async {
+    givenLastSeen('3.0.0');
+    expect(await ChangelogService.pendingEntries('2.0.0', entries: entries),
+        isEmpty);
+    expect(await lastSeen(), '3.0.0');
+  });
+
+  test('versions are compared as numbers, not as text', () {
+    expect(ChangelogService.compareVersions('1.10.0', '1.9.0'), isPositive);
+    expect(ChangelogService.compareVersions('2.0', '2.0.0'), 0);
+    expect(ChangelogService.compareVersions('1.0.0+5', '1.0.0'), 0);
   });
 }
