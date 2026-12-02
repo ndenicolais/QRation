@@ -12,7 +12,7 @@ keep everything synced in the cloud, export to PDF, Excel or CSV — in Italian 
 [![Release](https://img.shields.io/github/v/release/ndenicolais/QRation?style=flat-square&color=CCA775&label=release)](https://github.com/ndenicolais/QRation/releases/latest)
 [![Platform](https://img.shields.io/badge/platform-Android%207.0%2B-274060?style=flat-square&logo=android&logoColor=white)](#requirements)
 [![Flutter](https://img.shields.io/badge/Flutter-3.24%2B-02569B?style=flat-square&logo=flutter&logoColor=white)](https://flutter.dev)
-[![License](https://img.shields.io/badge/license-source--available%2C%20non--commercial-3A5A82?style=flat-square)](LICENSE)
+[![License](https://img.shields.io/badge/license-source--available%2C%20non--commercial-274060?style=flat-square)](LICENSE)
 
 [**📥 Download the APK**](#download) · [Features](#features) · [Documentation](DOCUMENTATION.md) · [Privacy](PRIVACY.md)
 
@@ -127,7 +127,7 @@ lib/
 - Android 7.0+ (API 24+), 64-bit (arm64), with Google Play services
 - Internet connection (for authentication and Firestore sync)
 - A configured `android/app/google-services.json` file (Firebase Auth + Firestore)
-- Firestore security rules that let each user access only `users/{uid}` and its `codes` subcollection, with Storage closed (see [DOCUMENTATION.md §14](DOCUMENTATION.md#14-regole-di-sicurezza-firebase))
+- Firestore security rules that let each user access only `users/{uid}` and its `codes` subcollection, with Storage closed (see [Security rules](DOCUMENTATION.md#security-rules))
 
 ### Run
 
@@ -142,6 +142,8 @@ flutter pub get
 # Run the app
 flutter run
 ```
+
+Release builds are signed with the keystore set in `android/key.properties` (see [DOCUMENTATION.md](DOCUMENTATION.md#13-build-and-distribution)); without it, they fall back to the debug key.
 
 ---
 

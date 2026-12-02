@@ -400,7 +400,7 @@ Creates a customized QR code in two steps.
 - **Style** (`QrStyleCustomizer`, state in the `QrStyleMixin` shared by both controllers): eye and module colors, rounding switches, optional logo from the gallery. The color circles are 36 dp with a 48 dp touch area.
 - **Logo:** embedded with `PrettyQrDecorationImage` at scale 0.2 and copied to `<app documents>/logos/`. With a logo the error correction level goes from `M` to `H` everywhere the QR is rendered (preview, details, PDF), to compensate for the covered area.
 - **Quiet zone:** every QR is rendered with a standard 4-module quiet zone (`buildQrDecoration()` in `qr_decoration.dart`). Without it the modules reach the image edge and decoders such as `mobile_scanner`'s `analyzeImage` (gallery scan) cannot find the finder patterns.
-- **Map (Geo):** tiles come from `tile.openstreetmap.org` with a `QRation/<version> (+<repo>; contact: <email>)` User-Agent set through `NetworkTileProvider`, as the OSM tile policy requires (the default `flutter_map (<package>)` agent is blocked with 403), plus the "OpenStreetMap contributors" attribution. No location permission is used: the point is picked by tapping the map.
+- **Map (Geo):** tiles come from `tile.openstreetmap.org` with a `QRation/<version> (+<repo>; contact: <email>)` User-Agent set through `NetworkTileProvider`, as the OSM tile policy requires (the default `flutter_map (<package>)` agent is blocked with 403), plus the "flutter_map | © OpenStreetMap contributors" attribution box (`SimpleAttributionLayer.singleLink`, bottom left, on the theme `surface`). No location permission is used: the point is picked by tapping the map.
 - Leaving with unsaved content asks for confirmation (`showDiscardDialog`). After saving, the details open with `Get.offNamed`.
 
 ### 5.8 Code details
@@ -656,7 +656,7 @@ Tests and preview: `test/features/export/pdf_report_test.dart` builds a sample r
 
 **Path:** `lib/core/theme/`
 
-**Font:** Montserrat, bundled in `assets/fonts/` (`Montserrat.ttf` registered as weight 400, `Montserrat-Bold.ttf` as weight 700, family `Montserrat`) and used through `AppFonts.montserrat(...)` only inside the theme. `QrationIcons.ttf` holds the custom icons. Montserrat is under the SIL Open Font License 1.1, which requires shipping its license: `assets/fonts/OFL.txt` is registered in `main()` with `LicenseRegistry.addLicense`, so it appears in the open source licenses page, which otherwise lists only pub packages. Any new bundled font must be registered the same way.
+**Font:** Montserrat, bundled in `assets/fonts/` (`Montserrat.ttf` registered as weight 400, `Montserrat-Bold.ttf` as weight 700, family `Montserrat`; each file's `usWeightClass` matches the weight it is registered with, so `FontWeight.bold` renders the real Bold and not a heavier cut) and used through `AppFonts.montserrat(...)` only inside the theme. `QrationIcons.ttf` holds the custom icons. Montserrat is under the SIL Open Font License 1.1, which requires shipping its license: `assets/fonts/OFL.txt` is registered in `main()` with `LicenseRegistry.addLicense`, so it appears in the open source licenses page, which otherwise lists only pub packages. Any new bundled font must be registered the same way.
 
 **App icon:** every icon comes from `assets/images/app_logo.png` (navy stylized QR on transparent background).
 1. `powershell -ExecutionPolicy Bypass -File tool\icons\generate_icons.ps1` generates `assets/images/app_icon_legacy.png` (logo at 64% on a rounded white square, for Android 7 launchers that apply no mask), `app_icon_foreground.png` (62%, transparent) and `app_icon_monochrome.png` (62%, black silhouette), plus `images/icons/` `icon_512` (Play Store), `icon_192`, `oauth_logo_120` (Google consent screen) and `favicon_32` on white `#FFFFFF`.
@@ -901,6 +901,9 @@ dev_dependencies:
 | `READ_CONTACTS`, `WRITE_CONTACTS` | all | Add contact from a vCard code |
 | `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`, `ACCESS_WIFI_STATE`, `CHANGE_WIFI_STATE`, `CHANGE_NETWORK_STATE` | all | Connect to a Wi-Fi code's network (`wifi_iot`) |
 | `WRITE_EXTERNAL_STORAGE`, `READ_EXTERNAL_STORAGE` | ≤ 28 (`maxSdkVersion="28"`) | Public Downloads copy on Android 9 and lower; API 29+ uses `MediaStore` without permission |
+| `VIBRATE` | all (merged from `vibration`) | Optional vibration on scan |
+
+`USE_BIOMETRIC` and `USE_FINGERPRINT` (from `androidx.biometric`, a dependency of Google sign-in's Credential Manager) and `WRITE_SETTINGS` (from `wifi_iot`, only for its hotspot functions) are removed in `AndroidManifest.xml` with `tools:node="remove"`: the app uses neither feature, and the GDPR asks for only the permissions the features need.
 
 ---
 
