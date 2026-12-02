@@ -57,7 +57,7 @@ class SupportScreen extends StatelessWidget {
                 child: SectionLinkRow(
                   title: l10n.support_screen_contacts_info,
                   subtitle: l10n.support_screen_contacts_decription,
-                  trailingIcon: MingCuteIcons.mgc_external_link_line,
+                  trailingIcon: MingCuteIcons.mgc_arrow_right_up_line,
                   onTap: () => launchUrl(AppConstants.uriMail),
                 ),
               ),
@@ -82,7 +82,7 @@ class SupportScreen extends StatelessWidget {
                 child: SectionLinkRow(
                   title: l10n.support_screen_documentation_info,
                   subtitle: l10n.support_screen_documentation_decription,
-                  trailingIcon: MingCuteIcons.mgc_external_link_line,
+                  trailingIcon: MingCuteIcons.mgc_arrow_right_up_line,
                   onTap: () => launchUrl(
                     AppConstants.uriGithubRepository,
                     mode: LaunchMode.externalApplication,

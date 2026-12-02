@@ -261,25 +261,25 @@ class _LinksCard extends StatelessWidget {
       SettingsNavTile(
         icon: MingCuteIcons.mgc_world_2_fill,
         title: l10n.info_screen_link_project,
-        trailingIcon: MingCuteIcons.mgc_external_link_line,
+        trailingIcon: MingCuteIcons.mgc_arrow_right_up_line,
         onTap: () => _open(context, AppConstants.uriProjectPage),
       ),
       SettingsNavTile(
         icon: MingCuteIcons.mgc_share_2_fill,
         title: l10n.info_screen_link_share,
-        trailingIcon: MingCuteIcons.mgc_external_link_line,
+        trailingIcon: MingCuteIcons.mgc_arrow_right_up_line,
         onTap: () => _shareApp(context),
       ),
       SettingsNavTile(
         icon: MingCuteIcons.mgc_github_fill,
         title: l10n.info_screen_link_source,
-        trailingIcon: MingCuteIcons.mgc_external_link_line,
+        trailingIcon: MingCuteIcons.mgc_arrow_right_up_line,
         onTap: () => _open(context, AppConstants.uriGithubRepository),
       ),
       SettingsNavTile(
         icon: MingCuteIcons.mgc_mail_fill,
         title: l10n.info_screen_link_contact,
-        trailingIcon: MingCuteIcons.mgc_external_link_line,
+        trailingIcon: MingCuteIcons.mgc_arrow_right_up_line,
         onTap: () => _open(context, AppConstants.uriMail),
       ),
       SettingsNavTile(
