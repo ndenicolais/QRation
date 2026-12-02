@@ -20,6 +20,7 @@ import 'package:qration/core/theme/app_radius.dart';
 import 'package:qration/core/widgets/app_toast.dart';
 import 'package:qration/core/widgets/section_card.dart';
 import 'package:qration/features/settings/widgets/settings_tiles.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// About the app: identity, what it does, useful links and credits.
@@ -248,7 +249,8 @@ class _FeatureCard extends StatelessWidget {
   }
 }
 
-/// Source code, website, contact, privacy policy and open source licenses.
+/// Project page, share, source code, contact, privacy policy, introduction
+/// and open source licenses.
 class _LinksCard extends StatelessWidget {
   const _LinksCard();
 
@@ -257,16 +259,22 @@ class _LinksCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final rows = [
       SettingsNavTile(
+        icon: MingCuteIcons.mgc_world_2_fill,
+        title: l10n.info_screen_link_project,
+        trailingIcon: MingCuteIcons.mgc_external_link_line,
+        onTap: () => _open(context, AppConstants.uriProjectPage),
+      ),
+      SettingsNavTile(
+        icon: MingCuteIcons.mgc_share_2_fill,
+        title: l10n.info_screen_link_share,
+        trailingIcon: MingCuteIcons.mgc_external_link_line,
+        onTap: () => _shareApp(context),
+      ),
+      SettingsNavTile(
         icon: MingCuteIcons.mgc_github_fill,
         title: l10n.info_screen_link_source,
         trailingIcon: MingCuteIcons.mgc_external_link_line,
         onTap: () => _open(context, AppConstants.uriGithubRepository),
-      ),
-      SettingsNavTile(
-        icon: MingCuteIcons.mgc_world_2_fill,
-        title: l10n.info_screen_link_website,
-        trailingIcon: MingCuteIcons.mgc_external_link_line,
-        onTap: () => _open(context, AppConstants.uriGithubLink),
       ),
       SettingsNavTile(
         icon: MingCuteIcons.mgc_mail_fill,
@@ -310,6 +318,13 @@ class _LinksCard extends StatelessWidget {
         ],
       ),
     );
+  }
+
+  /// System share sheet with a short invite and the project page link.
+  void _shareApp(BuildContext context) {
+    final text = AppLocalizations.of(context)!
+        .info_screen_share_text(AppConstants.uriProjectPage.toString());
+    SharePlus.instance.share(ShareParams(text: text, subject: 'QRation'));
   }
 
   /// Opens [uri] outside the app; shows an error toast when no app can

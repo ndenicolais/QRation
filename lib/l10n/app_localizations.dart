@@ -2168,11 +2168,23 @@ abstract class AppLocalizations {
   /// **'Source code'**
   String get info_screen_link_source;
 
-  /// No description provided for @info_screen_link_website.
+  /// No description provided for @info_screen_link_project.
   ///
   /// In en, this message translates to:
-  /// **'Website'**
-  String get info_screen_link_website;
+  /// **'Project page'**
+  String get info_screen_link_project;
+
+  /// No description provided for @info_screen_link_share.
+  ///
+  /// In en, this message translates to:
+  /// **'Share QRation'**
+  String get info_screen_link_share;
+
+  /// No description provided for @info_screen_share_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Try QRation, to scan and create QR codes and barcodes: {url}'**
+  String info_screen_share_text(String url);
 
   /// No description provided for @info_screen_link_contact.
   ///
@@ -2833,6 +2845,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A new five-page introduction shows what you can do with QRation, with text that is easier to read on every page.'**
   String get changelog_v2_0_0_bullet_23;
+
+  /// No description provided for @changelog_v2_0_0_bullet_24.
+  ///
+  /// In en, this message translates to:
+  /// **'The Info screen opens the QRation project page and lets you share the app with a link.'**
+  String get changelog_v2_0_0_bullet_24;
 }
 
 class _AppLocalizationsDelegate

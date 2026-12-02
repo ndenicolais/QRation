@@ -30,6 +30,10 @@ class AppConstants {
   static final Uri uriGithubProfile =
       Uri.parse('https://github.com/ndenicolais');
   static final Uri uriGithubLink = Uri.parse('https://ndenicolais.github.io/');
+
+  /// Portfolio page of the app: opened by "Project page", sent by "Share".
+  static final Uri uriProjectPage =
+      Uri.parse('https://ndenicolais.github.io/qration/');
   static final Uri uriGithubRepository =
       Uri.parse('https://github.com/ndenicolais/QRation');
   static final Uri uriPrivacyPolicy =

@@ -40,6 +40,8 @@ void main() {
 
     expect(find.text('QRation'), findsOneWidget);
     expect(find.text('Version ${AppVersion.current}'), findsOneWidget);
+    expect(find.text('Project page'), findsOneWidget);
+    expect(find.text('Share QRation'), findsOneWidget);
     expect(find.text('Source code'), findsOneWidget);
     expect(find.text('Privacy Policy'), findsOneWidget);
     expect(find.text('Introduction'), findsOneWidget);

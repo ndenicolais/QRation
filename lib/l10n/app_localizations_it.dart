@@ -1127,7 +1127,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String get info_screen_link_source => 'Codice sorgente';
 
   @override
-  String get info_screen_link_website => 'Sito web';
+  String get info_screen_link_project => 'Pagina del progetto';
+
+  @override
+  String get info_screen_link_share => 'Condividi QRation';
+
+  @override
+  String info_screen_share_text(String url) {
+    return 'Prova QRation, per scansionare e creare QR code e codici a barre: $url';
+  }
 
   @override
   String get info_screen_link_contact => 'Contattami';
@@ -1515,4 +1523,8 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get changelog_v2_0_0_bullet_23 =>
       'Nuova introduzione in cinque pagine che mostra cosa puoi fare con QRation, con testi più leggibili su ogni pagina.';
+
+  @override
+  String get changelog_v2_0_0_bullet_24 =>
+      'La schermata Info apre la pagina del progetto QRation e permette di condividere l\'app con un link.';
 }

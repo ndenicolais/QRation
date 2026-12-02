@@ -389,7 +389,16 @@
   "info_screen_feature_export_text": "Your codes as PDF, Excel or CSV, plus JSON backup and restore.",
   "info_screen_links_title": "Useful links",
   "info_screen_link_source": "Source code",
-  "info_screen_link_website": "Website",
+  "info_screen_link_project": "Project page",
+  "info_screen_link_share": "Share QRation",
+  "info_screen_share_text": "Try QRation, to scan and create QR codes and barcodes: {url}",
+  "@info_screen_share_text": {
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
   "info_screen_link_contact": "Contact me",
   "info_screen_link_licenses": "Open source licenses",
   "info_screen_link_error": "Couldn't open the link",
@@ -526,5 +535,6 @@
   "changelog_v2_0_0_bullet_20": "Deleting your account now asks you to confirm it's you first, so the deletion can't stop halfway and leave an empty account behind.",
   "changelog_v2_0_0_bullet_21": "The app no longer sends crash reports: your data is used only to sign you in and sync your codes.",
   "changelog_v2_0_0_bullet_22": "You can replay the introduction at any time from Info.",
-  "changelog_v2_0_0_bullet_23": "A new five-page introduction shows what you can do with QRation, with text that is easier to read on every page."
+  "changelog_v2_0_0_bullet_23": "A new five-page introduction shows what you can do with QRation, with text that is easier to read on every page.",
+  "changelog_v2_0_0_bullet_24": "The Info screen opens the QRation project page and lets you share the app with a link."
 }

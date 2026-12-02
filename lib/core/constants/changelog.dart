@@ -38,14 +38,14 @@ class ChangelogEntry {
       };
 }
 
-/// Newest version first: [ChangelogService.pendingEntries] relies on this
-/// order to slice off only the entries newer than the last version seen.
+/// Newest version first.
 final List<ChangelogEntry> changelogEntries = [
   ChangelogEntry(
     version: '2.0.0',
     items: [
       ChangelogItem(ChangeType.added, (l) => l.changelog_v2_0_0_bullet_2),
       ChangelogItem(ChangeType.added, (l) => l.changelog_v2_0_0_bullet_7),
+      ChangelogItem(ChangeType.added, (l) => l.changelog_v2_0_0_bullet_24),
       ChangelogItem(ChangeType.improved, (l) => l.changelog_v2_0_0_bullet_1),
       ChangelogItem(ChangeType.improved, (l) => l.changelog_v2_0_0_bullet_3),
       ChangelogItem(ChangeType.improved, (l) => l.changelog_v2_0_0_bullet_4),

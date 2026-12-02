@@ -372,7 +372,9 @@
   "info_screen_feature_export_text": "I tuoi codici in PDF, Excel o CSV, più backup e ripristino in JSON.",
   "info_screen_links_title": "Link utili",
   "info_screen_link_source": "Codice sorgente",
-  "info_screen_link_website": "Sito web",
+  "info_screen_link_project": "Pagina del progetto",
+  "info_screen_link_share": "Condividi QRation",
+  "info_screen_share_text": "Prova QRation, per scansionare e creare QR code e codici a barre: {url}",
   "info_screen_link_contact": "Contattami",
   "info_screen_link_licenses": "Licenze open source",
   "info_screen_link_error": "Impossibile aprire il link",
@@ -491,5 +493,6 @@
   "changelog_v2_0_0_bullet_20": "Per eliminare l'account ora devi prima confermare la tua identità, così l'eliminazione non può interrompersi a metà lasciando un account vuoto.",
   "changelog_v2_0_0_bullet_21": "L'app non invia più segnalazioni automatiche degli errori: i tuoi dati servono solo per l'accesso e la sincronizzazione dei codici.",
   "changelog_v2_0_0_bullet_22": "Puoi rivedere l'introduzione in qualsiasi momento da Info.",
-  "changelog_v2_0_0_bullet_23": "Nuova introduzione in cinque pagine che mostra cosa puoi fare con QRation, con testi più leggibili su ogni pagina."
+  "changelog_v2_0_0_bullet_23": "Nuova introduzione in cinque pagine che mostra cosa puoi fare con QRation, con testi più leggibili su ogni pagina.",
+  "changelog_v2_0_0_bullet_24": "La schermata Info apre la pagina del progetto QRation e permette di condividere l'app con un link."
 }
