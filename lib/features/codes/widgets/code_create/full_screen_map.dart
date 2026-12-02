@@ -103,8 +103,10 @@ class FullScreenMapState extends State<FullScreenMap> {
             ),
           ],
         ),
-        const SimpleAttributionWidget(
-          source: Text('OpenStreetMap contributors'),
+        SimpleAttributionLayer.singleLink(
+          text: '© OpenStreetMap contributors',
+          showFlutterMapPrefix: true,
+          backgroundColor: Theme.of(context).colorScheme.surface,
           alignment: Alignment.bottomLeft,
         ),
       ],
