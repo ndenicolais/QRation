@@ -102,7 +102,7 @@ Code storage goes through a repository: `CodesRepository` (`lib/features/codes/s
 qration/
 ├── android/                        # Native Android project
 ├── assets/
-│   ├── fonts/                      # Montserrat (Regular, Bold), OFL.txt, QrationIcons
+│   ├── fonts/                      # Montserrat (Regular, Medium, Bold), OFL.txt, QrationIcons
 │   ├── images/                     # Logo and launcher icon sources
 │   └── sounds/                     # Scanner beep
 ├── images/                         # README banner, screenshots, store icons
@@ -656,7 +656,7 @@ Tests and preview: `test/features/export/pdf_report_test.dart` builds a sample r
 
 **Path:** `lib/core/theme/`
 
-**Font:** Montserrat, bundled in `assets/fonts/` (`Montserrat.ttf` registered as weight 400, `Montserrat-Bold.ttf` as weight 700, family `Montserrat`; each file's `usWeightClass` matches the weight it is registered with, so `FontWeight.bold` renders the real Bold and not a heavier cut) and used through `AppFonts.montserrat(...)` only inside the theme. `QrationIcons.ttf` holds the custom icons. Montserrat is under the SIL Open Font License 1.1, which requires shipping its license: `assets/fonts/OFL.txt` is registered in `main()` with `LicenseRegistry.addLicense`, so it appears in the open source licenses page, which otherwise lists only pub packages. Any new bundled font must be registered the same way.
+**Font:** Montserrat, bundled in `assets/fonts/` (`Montserrat.ttf` registered as weight 400, `Montserrat-Medium.ttf` as 500 and `Montserrat-Bold.ttf` as 700, family `Montserrat`). Each file's `usWeightClass` matches the weight it is registered with: the theme uses Medium for most titles and labels, and without a 500 file Flutter would fall back to the Regular. The PDF export embeds only Regular and Bold and used through `AppFonts.montserrat(...)` only inside the theme. `QrationIcons.ttf` holds the custom icons. Montserrat is under the SIL Open Font License 1.1, which requires shipping its license: `assets/fonts/OFL.txt` is registered in `main()` with `LicenseRegistry.addLicense`, so it appears in the open source licenses page, which otherwise lists only pub packages. Any new bundled font must be registered the same way.
 
 **App icon:** every icon comes from `assets/images/app_logo.png` (1063×1063, navy stylized QR on transparent background, filling the canvas).
 1. `powershell -ExecutionPolicy Bypass -File tool\icons\generate_icons.ps1` generates `assets/images/app_icon_legacy.png` (logo at 64% on a rounded white square, for Android 7 launchers that apply no mask), `app_icon_foreground.png` (62%, transparent) and `app_icon_monochrome.png` (62%, black silhouette), plus `images/icons/` `icon_512` (Play Store), `icon_192`, `oauth_logo_120` (Google consent screen) and `favicon_32` on white `#FFFFFF`.

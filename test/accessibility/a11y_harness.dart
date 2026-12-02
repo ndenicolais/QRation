@@ -61,6 +61,7 @@ class _MockCodesRepository extends Mock implements CodesRepository {}
 Future<void> loadMontserrat() async {
   final loader = FontLoader('Montserrat')
     ..addFont(_fontAsset('assets/fonts/Montserrat.ttf'))
+    ..addFont(_fontAsset('assets/fonts/Montserrat-Medium.ttf'))
     ..addFont(_fontAsset('assets/fonts/Montserrat-Bold.ttf'));
   await loader.load();
 }

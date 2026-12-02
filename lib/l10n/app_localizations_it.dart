@@ -1530,5 +1530,5 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get changelog_v2_0_0_bullet_25 =>
-      'Il testo in grassetto, nell\'app e nel PDF esportato, ora usa il peso giusto del font ed è più leggibile.';
+      'Il testo ora usa i pesi giusti del font: titoli ed etichette appaiono come previsto e il grassetto, nell\'app e nel PDF esportato, è più leggibile.';
 }

@@ -11,8 +11,9 @@
 import 'package:flutter/material.dart';
 
 /// Local replacement for `GoogleFonts.montserrat`, backed by the bundled
-/// `assets/fonts/Montserrat.ttf` / `Montserrat-Bold.ttf` asset files
-/// registered under the `Montserrat` family in pubspec.yaml.
+/// `assets/fonts/Montserrat.ttf` (400), `Montserrat-Medium.ttf` (500) and
+/// `Montserrat-Bold.ttf` (700) asset files, registered under the
+/// `Montserrat` family in pubspec.yaml.
 class AppFonts {
   const AppFonts._();
 

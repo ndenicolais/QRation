@@ -1508,5 +1508,5 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get changelog_v2_0_0_bullet_25 =>
-      'Bold text, in the app and in the PDF export, now uses the right weight of the font and is easier to read.';
+      'Text now uses the right weights of the font: titles and labels look as designed, and bold text in the app and in the PDF export is easier to read.';
 }
