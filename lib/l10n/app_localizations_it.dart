@@ -1525,10 +1525,18 @@ class AppLocalizationsIt extends AppLocalizations {
       'Nuova introduzione in cinque pagine che mostra cosa puoi fare con QRation, con testi più leggibili su ogni pagina.';
 
   @override
-  String get changelog_v2_0_0_bullet_24 =>
+  String get changelog_v2_0_1_bullet_1 =>
       'La schermata Info apre la pagina del progetto QRation e permette di condividere l\'app con un link.';
 
   @override
-  String get changelog_v2_0_0_bullet_25 =>
+  String get changelog_v2_0_1_bullet_2 =>
       'Il testo ora usa i pesi giusti del font: titoli ed etichette appaiono come previsto e il grassetto, nell\'app e nel PDF esportato, è più leggibile.';
+
+  @override
+  String get changelog_v2_0_1_bullet_3 =>
+      'La finestra \"Novità\" mostra solo le note delle versioni che non hai ancora visto, anche se hai saltato un aggiornamento.';
+
+  @override
+  String get changelog_v2_0_1_bullet_4 =>
+      'L\'app non dichiara più permessi che non usa (biometria e impostazioni di sistema).';
 }

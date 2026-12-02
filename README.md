@@ -55,7 +55,7 @@ keep everything synced in the cloud, export to PDF, Excel or CSV — in Italian 
 
 ## Download
 
-<a href="https://github.com/ndenicolais/QRation/releases/download/v2.0.0/QRation_v2.0.0.apk"><img src="https://img.shields.io/badge/Download-QRation%20v2.0.0%20APK-274060?style=for-the-badge&logo=android&logoColor=white" alt="Download QRation v2.0.0 APK"></a>
+<a href="https://github.com/ndenicolais/QRation/releases/download/v2.0.1/QRation_v2.0.1_b2.apk"><img src="https://img.shields.io/badge/Download-QRation%20v2.0.1%20APK-274060?style=for-the-badge&logo=android&logoColor=white" alt="Download QRation v2.0.1 APK"></a>
 
 QRation is distributed as an APK on [GitHub Releases](https://github.com/ndenicolais/QRation/releases), not on the Play Store. It needs Android 7.0+ on a 64-bit (arm64) device with Google Play services.
 

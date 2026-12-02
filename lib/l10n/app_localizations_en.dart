@@ -1503,10 +1503,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'A new five-page introduction shows what you can do with QRation, with text that is easier to read on every page.';
 
   @override
-  String get changelog_v2_0_0_bullet_24 =>
+  String get changelog_v2_0_1_bullet_1 =>
       'The Info screen opens the QRation project page and lets you share the app with a link.';
 
   @override
-  String get changelog_v2_0_0_bullet_25 =>
+  String get changelog_v2_0_1_bullet_2 =>
       'Text now uses the right weights of the font: titles and labels look as designed, and bold text in the app and in the PDF export is easier to read.';
+
+  @override
+  String get changelog_v2_0_1_bullet_3 =>
+      'The \"What\'s new\" window shows only the notes of the versions you haven\'t seen yet, even if you skipped an update.';
+
+  @override
+  String get changelog_v2_0_1_bullet_4 =>
+      'The app no longer declares permissions it does not use (biometrics and system settings).';
 }

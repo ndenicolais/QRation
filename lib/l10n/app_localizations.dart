@@ -2846,17 +2846,29 @@ abstract class AppLocalizations {
   /// **'A new five-page introduction shows what you can do with QRation, with text that is easier to read on every page.'**
   String get changelog_v2_0_0_bullet_23;
 
-  /// No description provided for @changelog_v2_0_0_bullet_24.
+  /// No description provided for @changelog_v2_0_1_bullet_1.
   ///
   /// In en, this message translates to:
   /// **'The Info screen opens the QRation project page and lets you share the app with a link.'**
-  String get changelog_v2_0_0_bullet_24;
+  String get changelog_v2_0_1_bullet_1;
 
-  /// No description provided for @changelog_v2_0_0_bullet_25.
+  /// No description provided for @changelog_v2_0_1_bullet_2.
   ///
   /// In en, this message translates to:
   /// **'Text now uses the right weights of the font: titles and labels look as designed, and bold text in the app and in the PDF export is easier to read.'**
-  String get changelog_v2_0_0_bullet_25;
+  String get changelog_v2_0_1_bullet_2;
+
+  /// No description provided for @changelog_v2_0_1_bullet_3.
+  ///
+  /// In en, this message translates to:
+  /// **'The \"What\'s new\" window shows only the notes of the versions you haven\'t seen yet, even if you skipped an update.'**
+  String get changelog_v2_0_1_bullet_3;
+
+  /// No description provided for @changelog_v2_0_1_bullet_4.
+  ///
+  /// In en, this message translates to:
+  /// **'The app no longer declares permissions it does not use (biometrics and system settings).'**
+  String get changelog_v2_0_1_bullet_4;
 }
 
 class _AppLocalizationsDelegate

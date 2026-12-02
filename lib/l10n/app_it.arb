@@ -494,6 +494,8 @@
   "changelog_v2_0_0_bullet_21": "L'app non invia più segnalazioni automatiche degli errori: i tuoi dati servono solo per l'accesso e la sincronizzazione dei codici.",
   "changelog_v2_0_0_bullet_22": "Puoi rivedere l'introduzione in qualsiasi momento da Info.",
   "changelog_v2_0_0_bullet_23": "Nuova introduzione in cinque pagine che mostra cosa puoi fare con QRation, con testi più leggibili su ogni pagina.",
-  "changelog_v2_0_0_bullet_24": "La schermata Info apre la pagina del progetto QRation e permette di condividere l'app con un link.",
-  "changelog_v2_0_0_bullet_25": "Il testo ora usa i pesi giusti del font: titoli ed etichette appaiono come previsto e il grassetto, nell'app e nel PDF esportato, è più leggibile."
+  "changelog_v2_0_1_bullet_1": "La schermata Info apre la pagina del progetto QRation e permette di condividere l'app con un link.",
+  "changelog_v2_0_1_bullet_2": "Il testo ora usa i pesi giusti del font: titoli ed etichette appaiono come previsto e il grassetto, nell'app e nel PDF esportato, è più leggibile.",
+  "changelog_v2_0_1_bullet_3": "La finestra \"Novità\" mostra solo le note delle versioni che non hai ancora visto, anche se hai saltato un aggiornamento.",
+  "changelog_v2_0_1_bullet_4": "L'app non dichiara più permessi che non usa (biometria e impostazioni di sistema)."
 }

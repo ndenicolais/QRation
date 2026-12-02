@@ -41,11 +41,19 @@ class ChangelogEntry {
 /// Newest version first.
 final List<ChangelogEntry> changelogEntries = [
   ChangelogEntry(
+    version: '2.0.1',
+    items: [
+      ChangelogItem(ChangeType.added, (l) => l.changelog_v2_0_1_bullet_1),
+      ChangelogItem(ChangeType.improved, (l) => l.changelog_v2_0_1_bullet_2),
+      ChangelogItem(ChangeType.fixed, (l) => l.changelog_v2_0_1_bullet_3),
+      ChangelogItem(ChangeType.security, (l) => l.changelog_v2_0_1_bullet_4),
+    ],
+  ),
+  ChangelogEntry(
     version: '2.0.0',
     items: [
       ChangelogItem(ChangeType.added, (l) => l.changelog_v2_0_0_bullet_2),
       ChangelogItem(ChangeType.added, (l) => l.changelog_v2_0_0_bullet_7),
-      ChangelogItem(ChangeType.added, (l) => l.changelog_v2_0_0_bullet_24),
       ChangelogItem(ChangeType.improved, (l) => l.changelog_v2_0_0_bullet_1),
       ChangelogItem(ChangeType.improved, (l) => l.changelog_v2_0_0_bullet_3),
       ChangelogItem(ChangeType.improved, (l) => l.changelog_v2_0_0_bullet_4),
@@ -64,7 +72,6 @@ final List<ChangelogEntry> changelogEntries = [
       ChangelogItem(ChangeType.added, (l) => l.changelog_v2_0_0_bullet_22),
       ChangelogItem(ChangeType.improved, (l) => l.changelog_v2_0_0_bullet_18),
       ChangelogItem(ChangeType.improved, (l) => l.changelog_v2_0_0_bullet_23),
-      ChangelogItem(ChangeType.improved, (l) => l.changelog_v2_0_0_bullet_25),
       ChangelogItem(ChangeType.fixed, (l) => l.changelog_v2_0_0_bullet_19),
       ChangelogItem(ChangeType.security, (l) => l.changelog_v2_0_0_bullet_20),
       ChangelogItem(ChangeType.security, (l) => l.changelog_v2_0_0_bullet_21),
