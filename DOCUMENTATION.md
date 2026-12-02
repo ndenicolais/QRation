@@ -498,7 +498,7 @@ Global configuration in four groups. Building blocks are in `lib/features/settin
 - Header with logo, name, tagline and a pill with `AppVersion.current`. The Settings "Info" row shows the same version as subtitle.
 - "What is QRation" card with the description and the origin of the name.
 - Features grid: 2×2 cards (Scan, Create, Organize, Export), each row in `IntrinsicHeight` so both cards share the height.
-- Useful links: source code, website, contact (`AppConstants.uriMail`, `mailto` with subject "QRation"), Privacy Policy (internal route), Introduction (`/onboarding-replay`), open source licenses (`showLicensePage` with logo and version). External links use `mgc_external_link_line` as trailing icon and open with `LaunchMode.externalApplication`; if `launchUrl` returns `false` or throws, an `info_screen_link_error` toast is shown. `AndroidManifest.xml` declares `<queries>` for `https` (`VIEW`) and `mailto` (`SENDTO`), required by `url_launcher` since Android 11.
+- Useful links, in this order: project page (`AppConstants.uriProjectPage`, `https://ndenicolais.github.io/qration/`), Share QRation (system share sheet via `SharePlus` with `info_screen_share_text`, the project page URL passed as the `{url}` placeholder, subject "QRation"), source code, contact (`AppConstants.uriMail`, `mailto` with subject "QRation"), Privacy Policy (internal route), Introduction (`/onboarding-replay`), open source licenses (`showLicensePage` with logo and version). External links use `mgc_external_link_line` as trailing icon and open with `LaunchMode.externalApplication`; if `launchUrl` returns `false` or throws, an `info_screen_link_error` toast is shown. `AndroidManifest.xml` declares `<queries>` for `https` (`VIEW`) and `mailto` (`SENDTO`), required by `url_launcher` since Android 11.
 - Footer `info_screen_made_by` with `AppConstants.developerName`.
 
 **Privacy Policy** (`privacy_policy_screen.dart`, reached from Info and, before signing in, from the notice on Login and Signup): native, localized policy. Shows the update date (`AppConstants.privacyPolicyUpdatedAt`, formatted with `DateFormat.yMMMMd` in the current language), the intro, 10 sections in `SectionCard`s (ARB keys `policy_section_*_title`/`_text`; the controller section fills `{name}`/`{email}` from `AppConstants.developerName`/`developerEmail`) and an "Online version" link to `AppConstants.uriPrivacyPolicy`. The same text is in `PRIVACY.md`: `PRIVACY.md`, the ARB keys, `privacyPolicyUpdatedAt` and the online page change together. Any new service, permission or data flow (analytics, ads, network plugins) requires a policy update before the release.
@@ -599,11 +599,11 @@ Tests: `test/features/codes/services/codes_service_test.dart` (`fake_cloud_fires
 
 Decides which changelog entries to show automatically.
 
-- `pendingEntries(...)`: returns the entries newer than `changelog_last_seen_version`, relying on `changelogEntries` being sorted newest first, and saves the current version as seen. On a fresh install (no saved version) it returns nothing.
+- `pendingEntries(...)`: returns the entries newer than `changelog_last_seen_version` and not newer than the installed version, and saves the installed version as seen. Versions are compared as numbers with `compareVersions` (`1.10.0` > `1.9.0`, `+build` ignored), never by position in `changelogEntries`, so a release without an entry does not bring back the whole history. With no saved version (fresh install, or the first update that ships the dialog) only the entry of the installed version is shown. The same version or a downgrade shows nothing and keeps the saved version.
 
 The key name is `changelog_last_seen_version` and must not be renamed: existing installs would look new and skip the next update's notes.
 
-Tests: `test/core/services/changelog_service_test.dart` (first install, update, unknown version, same version), `test/core/constants/changelog_test.dart` (section order; every `changelog_v*` key in the English ARB used exactly once), `test/core/widgets/app_changelog_dialog_test.dart` (every version and item rendered in English and Italian).
+Tests: `test/core/services/changelog_service_test.dart` (nothing recorded, update, last seen version without an entry, entries newer than the installed version, same version, downgrade, numeric comparison), `test/core/constants/changelog_test.dart` (section order; every `changelog_v*` key in the English ARB used exactly once), `test/core/widgets/app_changelog_dialog_test.dart` (every version and item rendered in English and Italian).
 
 ### 7.4 BackupHistory
 
@@ -912,14 +912,14 @@ flutter run                           # Debug run
 flutter analyze --fatal-infos --fatal-warnings
 flutter test
 
-# Release APK, as built by deploy_android.ps1 (clean, pub get, build)
-flutter build apk --release --target-platform android-arm64 --obfuscate --split-debug-info=symbols/v<version>
+# Release APK, as built by deploy_android.ps1 (pub get, build; flutter clean only with -Clean)
+flutter build apk --release --target-platform android-arm64 --obfuscate --split-debug-info=symbols/v<version>_b<build>
 
 # App bundle for Google Play
 flutter build appbundle --release
 ```
 
-The release APK is written to `build/app/outputs/flutter-apk/app-release.apk` (39.5 MB for 2.0.0). Dart code is obfuscated: the debug symbols go to `symbols/v<version>/` (git-ignored; `deploy_android.ps1` reads the version from `pubspec.yaml`) and must be kept locally for each release to deobfuscate stack traces (`flutter symbolize -i <trace> -d symbols/v<version>/app.android-arm64.symbols`). Icon font tree-shaking stays on: every `IconData` in the app is `const`, so unused glyphs of MingCute, Line Awesome, Material Icons and `QrationIcons` are dropped.
+`deploy_android.ps1` checks that `android/key.properties` exists, reads `version: X.Y.Z+N` from `pubspec.yaml`, builds incrementally and renames the APK to `build/app/outputs/flutter-apk/QRation_v<version>_b<build>.apk` (39.5 MB for 2.0.0); it prints path, size and total time. `-Clean` runs `flutter clean` first: use it only after a Flutter, plugin, Gradle/AGP/Kotlin or `gradle.properties` change, or when the build fails for reasons unrelated to the change. Dart code is obfuscated: the debug symbols go to `symbols/v<version>_b<build>/` (git-ignored) and must be kept locally for each release to deobfuscate stack traces (`flutter symbolize -i <trace> -d symbols/v<version>_b<build>/app.android-arm64.symbols`). `android/gradle.properties` turns on the Gradle build cache and parallel builds, with a 4 GB heap; Jetifier is off because no dependency uses the old `android.support` libraries. Icon font tree-shaking stays on: every `IconData` in the app is `const`, so unused glyphs of MingCute, Line Awesome, Material Icons and `QrationIcons` are dropped.
 
 **Android toolchain:** Android Gradle Plugin 9.1.1 and Kotlin 2.3.20 (`android/settings.gradle`), Gradle 9.3.1 (`android/gradle/wrapper/gradle-wrapper.properties`), Java 17 (`compileOptions` and `kotlin { compilerOptions { jvmTarget } }`), `compileSdk` 37 (required by `permission_handler_android`; runtime behavior follows `targetSdk = flutter.targetSdkVersion`), NDK `28.2.13676358`. Gradle plugin applied in `android/app/build.gradle`: `com.google.gms.google-services` 4.5.0. `android.builtInKotlin=false` and `android.newDsl=false` in `gradle.properties` keep the AGP 8 behavior, as Flutter 3.44 requires: the app and some plugins (`firebase_*`, `image_gallery_saver_plus`) still apply the Kotlin Gradle Plugin, which Flutter reports as a build warning. `file_picker` must stay on 13+: its Android implementation applies KGP when `builtInKotlin=false`, while 11.x assumes built-in Kotlin under AGP 9 and its plugin class is not compiled.
 

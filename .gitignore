@@ -60,6 +60,7 @@ symbols/
 
 # Local AI assistant context (not shared with the team)
 CLAUDE.md
+.claude/
 TASKS.md
 /guides/
 
