@@ -943,6 +943,7 @@ keyPassword=<key password>
 - The version source of truth is `version:` in `pubspec.yaml`; `AppVersion.current` and the changelog follow it.
 - **README previews:** `flutter test tool/preview/generate_preview_test.dart` turns `images/screenshots/<name>_raw.png` phone screenshots (git-ignored, kept locally) into the banner `images/qration_preview.png` (2400×1350, five tilted phones on `AppColors.surfaceVariantLight`) and gallery images `images/screenshots/<name>.png` without status and navigation bars (540 px wide). Screens, in banner order: `create` (Text form), `details`, `home` (type grid, center), `settings`, `database`. The system bar heights (`_statusBarHeight` 108 px, `_navBarHeight` 70 px) are measured on 1080×2392 screenshots and must be re-measured for a different phone. The script is outside `test/`, so `flutter test` does not run it.
 - **Icons:** see [Theme and style](#8-theme-and-style).
+- **Design docs:** palette, theme tables, type scale, flow and mockups are rebuilt from the code following `DESIGN_DOCS_GUIDE.md` and published in the ✏️ Design section of the app page on Notion. Sources in `tool/design/` (git-ignored): `palette.py`, `mockup.html` + `export.mjs`, `screens/`.
 
 ---
 
